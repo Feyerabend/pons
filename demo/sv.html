@@ -158,7 +158,8 @@ function end() {
       [["Orden", "var stannade du upp eller blev osäker?"],
        ["Resultatet", "håller du med om det som sidan säger om Lind och om Vide? Om inte, var går det fel?"],
        ["Ditt eget liv", "har du och någon annan använt samma ord men menat olika saker?"]],
-      "Svara den som skickade länken till dig. Sidan sparar ingenting, så inget kommer fram av sig självt."),
+      "Sidan sparar ingenting, så inget kommer fram av sig självt. Svara den som skickade länken till dig. Om ingen gjorde det, använd länken här under."),
+    el("p", {}, el("a", { href: "https://github.com/Feyerabend/pons/issues/new?template=svar.md" }, "Svara på GitHub"), " (kräver ett konto, och svaret blir offentligt)"),
     el("div", { className: "row" }, el("button", { className: "plain", onclick: start }, "Börja om")),
     el("p", {}, el("a", { href: "play.html" }, "Pröva alla tolv skogarna (på engelska)")));
 }

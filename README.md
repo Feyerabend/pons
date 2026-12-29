@@ -10,11 +10,22 @@ The records are [registrum](https://github.com/Feyerabend/registrum), a shared r
 other's entries, and [precize](https://github.com/Feyerabend/precize), a signed audit of a contested word. Neither is changed, and nothing
 here writes in them.
 
+## På svenska: hjälp till att prova sidan
+
+Det finns en liten sida med två frågor som du gärna får prova: [öppna den här](https://feyerabend.github.io/pons/demo/sv.html). Det tar
+ungefär två minuter, och inga förkunskaper behövs. Berätta gärna sedan vad du tyckte:
+
+- Fick du länken av någon, så svara den personen.
+- Annars kan du [svara här på GitHub](https://github.com/Feyerabend/pons/issues/new?template=svar.md). Det kräver ett konto, och svaret blir
+  offentligt.
+
+*(In English: an invitation to try the Swedish version of the demonstration and say what one thinks of it.)*
+
 ## Contents
 
 - `paper/`: *Meaning the same*, the working paper, as a PDF and in LaTeX.
 - `demo/`: [try it in the browser](https://feyerabend.github.io/pons/demo/). Two minutes on two woods, and from there a playground with
-  all twelve. Nothing has to be installed, and no agent is called.
+  all twelve. Nothing has to be installed, and no agent is called. The two minutes are also [in Swedish](https://feyerabend.github.io/pons/demo/sv.html).
 - `package/`: `pons`, a program and a small MCP server. Both only read. See [package/README.md](package/README.md).
 - `checks/`: the programs behind the paper's statements. See [checks/README.md](checks/README.md).
 - `personas/`: the trial with the twelve woods: the plan, the key, the programs, and what the agents wrote. See
