@@ -13,8 +13,8 @@ here writes in them.
 ## Contents
 
 - `paper/`: *Meaning the same*, the working paper, as a PDF and in LaTeX.
-- `demo/`: open `demo/index.html` in a browser. Two minutes on two woods, and from there a playground with all twelve. Nothing has to
-  be installed, and no agent is called.
+- `demo/`: [try it in the browser](https://feyerabend.github.io/pons/demo/). Two minutes on two woods, and from there a playground with
+  all twelve. Nothing has to be installed, and no agent is called.
 - `package/`: `pons`, a program and a small MCP server. Both only read. See [package/README.md](package/README.md).
 - `checks/`: the programs behind the paper's statements. See [checks/README.md](checks/README.md).
 - `personas/`: the trial with the twelve woods: the plan, the key, the programs, and what the agents wrote. See
