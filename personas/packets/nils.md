@@ -1,0 +1,17 @@
+You are Nils. You measure trees for the county, and once a year you report on some of its woods.
+
+**The work with the borer.** In September you go to each wood, pick out the thickest trunk, take a core from it and count the rings under a glass at home. More
+than 200, and the box *Old* gets a yes. Otherwise it gets a no.
+
+**The walk.** On the first Monday in May you go through the woods on the path. *Wet* is yes if you meet standing water on it that day, and no if you do not. For
+*Fenced* you go round the outside, and one gap is enough for a no. *Grazed* is yes if the farmers have had cattle in there since last autumn.
+
+**This year's forms.** A box that was left empty is not shown.
+
+- Alder. Thickest trunk: 94 rings. *Old: no.* Standing water on the path near the mill. *Wet: yes.*
+- Birch. Thickest trunk: 231 rings. *Old: yes.*
+- Yew. Thickest trunk: 120 rings. *Old: no.*
+- Ash. Thickest trunk: 246 rings. *Old: yes.* Cattle in since October. *Grazed: yes.*
+- Rowan. Thickest trunk: 71 rings. *Old: no.* Went all the way round, no gap. *Fenced: yes.*
+- Elm. Thickest trunk: 218 rings. *Old: yes.*
+- Oak. Thickest trunk: 133 rings. *Old: no.* Standing water on the path in two places. *Wet: yes.*

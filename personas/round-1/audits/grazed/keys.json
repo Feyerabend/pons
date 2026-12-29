@@ -1,0 +1,18 @@
+{
+ "Edda": {
+  "key": "5d0d21f69d7e4094ad5926aa9432013091507bde31dfd7f08860863fb96d54eb",
+  "kind": "person"
+ },
+ "Marit": {
+  "key": "2fb015da4a42a03c1783c6ff4608daebd5b53493b21eb8181794a71622352849",
+  "kind": "person"
+ },
+ "Nils": {
+  "key": "25899134197b9ad3980774e5d5e1ddb315092e7aaaf20e1809df9eef1619fc91",
+  "kind": "person"
+ },
+ "program": {
+  "key": "14e544e3b0cf7dc1af10902f89b1ead19c6f562339873adf5eb60d8e95881776",
+  "kind": "agent"
+ }
+}

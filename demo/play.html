@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve woods: a playground</title>
+<style>
+:root { --bg:#fbfaf7; --panel:#fff; --ink:#1d1d1b; --muted:#66645f; --line:#dedad0; --accent:#2f5d8a; --on:#fff; --soft:#eef3f8; --warn:#96402f; --ok:#2e6b3a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+@media (prefers-color-scheme:dark) { :root { --bg:#161615; --panel:#1f1f1d; --ink:#e8e6e1; --muted:#a8a59e; --line:#3a3934; --accent:#7fb0e0; --on:#0d1620; --soft:#1d2a36; --warn:#f0988a; --ok:#8fd19e; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 var(--sans); }
+main { max-width:70rem; margin:0 auto; padding:2rem 1.25rem 4rem; }
+h1,h2 { font-family:var(--serif); font-weight:600; line-height:1.2; } h1 { font-size:2rem; margin:0 0 .8rem; } h2 { font-size:1.25rem; margin:0; text-transform:capitalize; }
+p { margin:0 0 .9rem; max-width:46rem; } a, summary { color:var(--accent); } summary { cursor:pointer; }
+.muted, small { color:var(--muted); font-size:.9rem; }
+.bar { display:flex; flex-wrap:wrap; gap:.8rem 1.5rem; align-items:center; margin:1.2rem 0; }
+.bar > div { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; } .bar span { color:var(--muted); font-size:.9rem; }
+button { font:inherit; padding:.4rem .8rem; border-radius:6px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer; }
+button[aria-pressed=true], button.go { background:var(--accent); border-color:var(--accent); color:var(--on); }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+#news { position:sticky; top:0; z-index:1; background:var(--soft); border-radius:8px; padding:.7rem 1rem; margin-bottom:1rem; }
+.wood { display:grid; grid-template-columns:5.5rem 1fr 1fr 19rem; gap:.4rem 1.25rem; padding:1rem 0; border-top:1px solid var(--line); }
+.wood.moved { background:var(--soft); box-shadow:0 0 0 .5rem var(--soft); border-radius:2px; }
+.entry b { font-weight:600; } .entry small { display:block; margin:.15rem 0 .4rem; }
+select, input { font:inherit; font-size:.92rem; width:100%; color:var(--ink); background:var(--panel); border:1px solid var(--muted); border-radius:6px; padding:.35rem .4rem; }
+select:disabled { opacity:1; color:var(--muted); border-color:var(--line); }
+.own { display:flex; gap:.4rem; margin-top:.4rem; }
+.means { margin:.5rem 0 0; } .now p { margin:0 0 .5rem; } #map { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr)); gap:0 2rem; margin:1.2rem 0; } .wood .tree { grid-column:1/-1; margin:.4rem 0 0; }
+.tree button { font-size:.88rem; padding:.1rem .6rem; margin:.25rem .3rem 0 0; } .tree button.now { background:var(--accent); border-color:var(--accent); color:var(--on); }
+p.was { border-top:1px solid var(--line); padding-top:.4rem; } .real { color:var(--warn); font-weight:600; } .verbal { color:var(--ok); font-weight:600; } .undecided { font-weight:600; }
+.agreement .real { color:var(--ok); } .agreement .verbal { color:var(--warn); }
+dl { margin:.6rem 0; } dt { font-weight:600; } dd { margin:0 0 .6rem; max-width:46rem; }
+footer { margin-top:2rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
+@media (max-width:50rem) { .wood { grid-template-columns:1fr; } #news { position:static; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Twelve woods: a playground</h1>
+<p>Edda, Marit and Nils fill in forms about the county’s woods. The boxes are the same, but they do not always go by the same thing when they say yes or no.</p>
+<p>For each wood you see what two of them wrote. Under it you choose what each of them went by. The page then writes out what the answer means, and to the right it says whether both can be right, and why. The trees show the same thing at a glance: each wood stands at the end of its path. Change a choice, and you see where the wood was before and where it is now.</p>
+<p class="muted">New to this? <a href="index.html">Start with the two-minute version.</a></p>
+<div class="bar">
+  <div id="words" role="group" aria-label="Word"><span>Word</span></div>
+  <div id="who" role="group" aria-label="You answer for"><span>You answer for</span></div>
+  <div role="group" aria-label="Start from"><span>Start from</span><button id="agents">what the agents answered</button><button id="blank">no answers</button></div>
+</div>
+<div id="news" role="status"></div>
+<p id="order" class="muted">A forester is about to cut trees, and the order protects woods that are on the map of 1650. That is why each wood also says what the forester does.</p>
+<div id="map"></div>
+<div id="woods"></div>
+<details><summary>What the agents wrote about each meaning</summary><dl id="full"></dl></details>
+<footer>Nothing is saved, signed or sent, and no agent is running. The people and the woods are invented; agents answered for them in a trial, and their answers are shown as recorded. Boxes that only one person filled in are left out. The page takes two different meanings to have nothing to do with each other. If you write one of your own that is close to another, its result may be wrong.</footer>
+</main>
+<script src="woods.js"></script>
+<script src="bridge.js"></script>
+<script src="tree.js"></script>
+<script>
+"use strict";
+const E = WOODS.entries, B = BRIDGE, $ = id => document.getElementById(id);
+const S = { word: "old", who: "everyone", read: { ...WOODS.recorded }, own: {}, asking: null, moved: null, was: null };
+const ACT = { leave: "leaves it standing", cut: "may cut it", "not known": "waits" };
+const cap = s => s[0].toUpperCase() + s.slice(1);
+// What a yes and a no say, written out.
+const SAYS = { R1: [w => `The map of 1650 shows trees at ${w}.`, w => `The map of 1650 shows no trees at ${w}.`],
+               R5: [w => `The thickest trunk at ${w} has more than 200 rings.`, w => `The thickest trunk at ${w} does not have more than 200 rings.`],
+               R2: [w => `Water stood on the path at ${w} in May.`, w => `No water stood on the path at ${w} in May.`],
+               R3: [w => `Cattle have been let into ${w} since the autumn.`, w => `No cattle have been let into ${w} since the autumn.`],
+               R4: [w => `The fence round ${w} has no gap.`, w => `The fence round ${w} has a gap.`] };
+function means(i, e) {
+  const r = S.read[i], w = cap(e.wood);
+  if (!r) return `Not known. ${e.author} has not said.`;
+  return S.own[r] ? `This is ${e.yes ? "" : "not "}so at ${w}: “${S.own[r].short}”.` : SAYS[r][e.yes ? 0 : 1](w);
+}
+// The question put to each wood, the answer, and why. Every box has two entries.
+function verdict(b) {
+  const kind = B.written(b), s = B.shown(b, S.read), [[i, p], [j, q]] = b, word = p.word, odd = kind === "disagreement";
+  const answer = s === "undecided" ? "Nobody can tell yet." : (s === "real") === odd ? "No." : "Yes.";
+  const silent = b.filter(([k]) => !S.read[k]).map(([, e]) => e.author);
+  const why = s === "real" ? `Both go by the same thing (${short(S.read[i])}) and ` + (odd ? "say opposite things about it. So they really disagree." : "give the same answer. So they really agree.")
+    : s === "verbal" ? `${p.author} speaks of one thing (${short(S.read[i])}) and ${q.author} of another (${short(S.read[j])}). `
+      + (odd ? `The “no” does not deny the “yes”. It only looked like a disagreement, because both used the word “${word}”.` : `It only looked like an agreement, because both used the word “${word}”.`)
+    : (silent.length > 1 ? `Neither has said what “${word}” meant. ` : `${silent[0]} has not said what “${word}” meant. `)
+      + (odd ? "If they went by the same thing, they disagree. If not, both can be right." : "If they went by the same thing, they agree. If not, they speak of different things.");
+  return { kind, s, question: odd ? "Can both be right?" : "Do they say the same thing?", answer, why };
+}
+function forester(b) {
+  const act = B.forester(b, S.read, "R1"), map = b.filter(([i]) => S.read[i] === "R1"), silent = b.filter(([i]) => !S.read[i]).map(([, e]) => e.author);
+  const who = map.map(([, e]) => e.author).join(" and "), say = map.length > 1 ? "say" : "says";
+  const why = act === "leave" ? `${who} ${say} that it is on the map, and nobody denies that.` : act === "cut" ? `${who} ${say} that it is not on the map, and nobody says that it is.`
+    : silent.length ? `It depends on what ${silent.join(" and ")} meant.` : map.length ? `${who} say opposite things about the map, so somebody must look at it again.` : "Nobody has said anything about the map, so somebody must look at it first.";
+  return { act: ACT[act], why };
+}
+function el(tag, props = {}, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in e ? e[k] = v : e.setAttribute(k, v); e.append(...kids); return e; }
+const short = r => S.own[r] ? S.own[r].short : WOODS.readings[r].short;
+const known = word => Object.entries({ ...WOODS.readings, ...S.own }).filter(([, r]) => r.word === word).map(([k]) => k);
+const boxes = word => [...new Set(E.filter(e => e.word === word).map(e => e.wood))].sort().map(w => [w, B.box(E, w, word)]).filter(([, b]) => B.written(b) !== "alone");
+function state(wood) {                                 // the results for one wood under the word shown
+  const b = B.box(E, wood, S.word); const v = verdict(b); return { kind: v.kind, s: v.s, answer: v.answer, act: S.word === "old" ? forester(b).act : "" };
+}
+function count() {
+  const n = { disagreement: { all: 0, real: 0, verbal: 0, undecided: 0 }, agreement: { all: 0, real: 0, verbal: 0, undecided: 0 } };
+  for (const [, b] of boxes(S.word)) { const k = B.written(b); n[k].all++; n[k][B.shown(b, S.read)]++; }
+  const line = (k, seem, real, verbal) => { const c = n[k]; return c.all ? `On the forms they seem to ${seem} about ${c.all} wood${c.all === 1 ? "" : "s"}. `
+    + [[c.real, real], [c.verbal, verbal], [c.undecided, "nobody can tell yet"]].filter(([x]) => x).map(([x, s]) => `In ${x === c.all ? (x === 1 ? "that one" : x === 2 ? "both" : `all ${x}`) : x}, ${s}`).join(". ") + "." : ""; };
+  return [line("disagreement", "disagree", "they really do", "both can be right"), line("agreement", "agree", "they really do", "they speak of different things")].filter(Boolean);
+}
+// A box's place in the tree: the question is whether they went by the same thing. `inside` says what stands in each place.
+const PLACES = { disagreement: { real: "They cannot both be right. They really disagree.", verbal: "Both can be right.", undecided: "Nobody can tell yet." },
+                 agreement: { real: "They really agree.", verbal: "They only seem to agree.", undecided: "Nobody can tell yet." } };
+const LABELS = { real: "Yes, the same", verbal: "No, different things", undecided: "Not both have said" };
+function tree(kind, question, inside) { return TREE(question, Object.keys(LABELS).map(s => ({ label: LABELS[s], leaf: PLACES[kind][s], ...inside(s) }))); }
+function overview() {                                  // all the woods under the word, each in its place
+  const all = boxes(S.word);
+  $("map").replaceChildren(...["disagreement", "agreement"].filter(k => all.some(([, b]) => B.written(b) === k)).map(kind =>
+    tree(kind, `They wrote ${kind === "agreement" ? "the same answer" : "different answers"}. Did they go by the same thing?`, s => {
+      const here = all.filter(([, b]) => B.written(b) === kind && B.shown(b, S.read) === s).map(([w]) => w), moved = here.includes(S.moved);
+      const left = !moved && S.moved && S.was.kind === kind && S.was.s === s;
+      return { on: moved, tags: left ? [[`${cap(S.moved)} was here`, "was"]] : [], leaf: [PLACES[kind][s], el("div", {}, ...(here.length ? here.map(w => el("button", { className: w === S.moved ? "now" : "", "aria-label": `Go to ${cap(w)}`,
+        onclick: () => { const t = document.getElementById("wood-" + w); t.scrollIntoView({ block: "center" }); t.focus({ preventScroll: true }); } }, cap(w))) : [el("small", {}, "no woods")]))] };
+    })));
+}
+function news(text = "") { $("news").replaceChildren(el("b", {}, `The word “${S.word}”`), ...count().map(s => el("div", {}, s)), ...(text ? [el("div", {}, el("b", {}, text))] : [])); }
+function change(i, r) {
+  const find = () => document.querySelector(`select[data-i="${i}"]`), top = find().getBoundingClientRect().top;
+  const was = state(E[i].wood); if (r) S.read[i] = r; else delete S.read[i];
+  const now = state(E[i].wood), same = was.answer === now.answer && was.act === now.act;
+  S.moved = E[i].wood; S.was = was; S.asking = null; draw();
+  news(`You changed what ${E[i].author} went by for ${cap(E[i].wood)}. ` + (same ? "The result is the same as before." : "The result there is new.") + " The other woods are as they were.");
+  find().focus({ preventScroll: true }); window.scrollBy(0, find().getBoundingClientRect().top - top);   // the row stays where it was on the screen
+}
+function entry(i, e) {
+  const mine = S.who === "everyone" || S.who === e.author;
+  const sel = el("select", { disabled: !mine, "data-i": i, "aria-label": `What ${e.author} went by for ${cap(e.wood)}`,
+    onchange: () => { if (sel.value === "+") { S.asking = i; draw(); $("mean").focus(); } else change(i, sel.value); } },
+    el("option", { value: "" }, "not answered"), ...known(e.word).map(r => el("option", { value: r }, short(r))), el("option", { value: "+" }, "something else …"));
+  sel.value = S.asking === i ? "+" : S.read[i] || "";
+  const out = el("div", { className: "entry" }, el("b", {}, `${e.author} wrote: ${e.yes ? "yes" : "no"}`), el("small", {}, `Notes: ${e.note}`), el("small", {}, `${e.author} went by:`), sel);
+  if (S.asking === i) out.append(el("form", { className: "own", onsubmit: ev => { ev.preventDefault(); const t = $("mean").value.trim(); if (!t) return;
+      const r = "own" + (Object.keys(S.own).length + 1); S.own[r] = { word: e.word, short: t }; change(i, r); } },
+    el("input", { id: "mean", placeholder: "yes means that …", "aria-label": "What yes means" }), el("button", { className: "go" }, "Use")));
+  else out.append(el("p", { className: "means" }, el("b", {}, `So the “${e.yes ? "yes" : "no"}” means: `), means(i, e)));
+  return out;
+}
+function draw() {
+  for (const [id, list, key] of [["words", ["old", "wet", "fenced", "grazed"], "word"], ["who", ["everyone", "Edda", "Marit", "Nils"], "who"]])
+    $(id).replaceChildren($(id).firstElementChild, ...list.map(v => el("button", { "aria-pressed": String(S[key] === v), onclick: () => { S[key] = v; S.moved = S.asking = null; draw(); news();
+      [...$(id).querySelectorAll("button")].find(b => b.textContent === v).focus(); } }, v)));
+  overview();
+  $("order").hidden = S.word !== "old";
+  $("woods").replaceChildren(...boxes(S.word).map(([w, b]) => { const v = verdict(b), f = S.word === "old" && forester(b), moved = S.moved === w;
+    return el("section", { id: "wood-" + w, tabIndex: -1, className: "wood" + (moved ? " moved" : "") }, el("h2", {}, w), ...b.map(([i, e]) => entry(i, e)),
+      el("div", { className: "now " + v.kind }, el("p", {}, el("b", {}, v.question), " ", el("span", { className: v.s }, v.answer), " " + v.why),
+        ...(f ? [el("p", {}, el("b", {}, `The forester ${f.act}. `), f.why)] : []),
+        ...(moved ? [el("p", { className: "was" }, el("small", {}, `Before your change: “${S.was.answer}”` + (f ? ` The forester: ${S.was.act}.` : "")))] : [])),
+      ...(moved ? [tree(v.kind, `Did they go by the same thing for ${cap(w)}?`, s => ({ on: s === v.s, tags: [...(s === v.s ? [["Now", "now"]] : []), ...(s === S.was.s ? [["Before your change", "was"]] : [])] }))] : [])); }));
+  $("full").replaceChildren(...Object.values(WOODS.readings).filter(r => r.word === S.word).flatMap(r => [el("dt", {}, r.short), el("dd", {}, r.full)]));
+}
+$("agents").onclick = () => { S.read = { ...WOODS.recorded }; S.moved = S.asking = null; draw(); news(); };
+$("blank").onclick = () => { S.read = {}; S.moved = S.asking = null; draw(); news(); };
+draw(); news();
+</script>
+</body>
+</html>

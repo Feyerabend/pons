@@ -1,0 +1,853 @@
+% ---------------------------------------------------------------------------
+%  Meaning the same: when a shared record holds a disagreement, and when it
+%  holds a word.  Draft of a working paper.
+%  Build: ./build.sh
+% ---------------------------------------------------------------------------
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\usepackage[a4paper,textwidth=170mm,columnsep=8mm,top=30mm,bottom=32mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{LibertinusSerif-Regular.otf}[
+  BoldFont=LibertinusSerif-Bold.otf, ItalicFont=LibertinusSerif-Italic.otf,
+  BoldItalicFont=LibertinusSerif-BoldItalic.otf, Ligatures=TeX]
+\setsansfont{LibertinusSans-Regular.otf}[BoldFont=LibertinusSans-Bold.otf]
+\setmonofont{FiraMono-Regular.otf}[BoldFont=FiraMono-Medium.otf,Scale=MatchLowercase]
+\linespread{1.08}
+
+\usepackage{ragged2e}\usepackage{enumitem}
+\usepackage{booktabs}\usepackage{tabularx}
+\renewcommand{\arraystretch}{1.15}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=5pt]{caption}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Meaning the same: Whether two authors of a shared record disagree, or only use a word differently},pdfauthor={Set Lonnert}}
+\usepackage[protrusion=true,expansion=false,final]{microtype}
+\usepackage{titlesec}\usepackage{newunicodechar}
+\usepackage{amssymb}\usepackage{amsthm}
+\usepackage{tikz}\usetikzlibrary{arrows.meta}
+
+\newunicodechar{⟨}{\ensuremath{\langle}}\newunicodechar{⟩}{\ensuremath{\rangle}}
+\newunicodechar{∅}{\ensuremath{\emptyset}}\newunicodechar{∥}{\ensuremath{\parallel}}
+\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{φ}{\ensuremath{\varphi}}\newunicodechar{ψ}{\ensuremath{\psi}}
+
+\newcommand{\past}[1]{\ensuremath{\mathord{\downarrow}#1}}
+\newcommand{\nec}{\mathord{\Box}}\newcommand{\pos}{\mathord{\Diamond}}
+\newcommand{\Grz}{\textsf{Grz}}
+\newtheoremstyle{app}{.6\baselineskip}{.3\baselineskip}{\itshape}{0pt}{\bfseries}{.}{.5em}{}
+\theoremstyle{app}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\usepackage{polyglossia}
+\setmainlanguage[variant=british]{english}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.5\baselineskip plus 2pt}
+\emergencystretch=1.5em
+
+\titleformat{\section}[block]{\bfseries\large}{\thesection}{.8em}{}
+\titlespacing*{\section}{0pt}{1.6\baselineskip}{.5\baselineskip}
+\titleformat{\subsection}[block]{\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\subsection}{0pt}{1.1\baselineskip}{.3\baselineskip}
+
+\setlist{leftmargin=1.5em,itemsep=.2\baselineskip,topsep=.4\baselineskip}
+
+
+\title{{\bfseries Meaning the same}\\[.4em]{\large Whether two authors of a shared record disagree, or only use a word differently}}
+\author{Set Lonnert}
+\date{Draft, December 2026}
+
+\raggedbottom
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+
+\newcommand{\pr}[2]{\mbox{#1⟨#2⟩}}
+\newcommand{\n}{\ensuremath{\neg}}
+\newcommand{\rec}{\ensuremath{R}}
+\newcommand{\rr}{\ensuremath{R^{r}}}
+
+\begin{document}
+\twocolumn[{%
+\maketitle
+\vspace{-1.2em}
+\begin{center}\begin{minipage}{.8\textwidth}\small
+\textbf{Abstract.} Several authors write to one record. Some make claims, and some take back claims that others have made. The record knows a claim by its spelling, so it cannot show whether two authors who clash disagree, or only use a word differently. Nor can it show whether a correction reached the claim it was aimed at. This paper asks how the answer could be found and put back without harm to the record. We spell each use of a word after its reading, and prove what follows. Among claims, telling readings apart can only remove clashes. Among corrections it can bring one back, because to overrule someone you must mean what they meant. What the record guarantees survives every choice of readings, and only the entries about the same object matter. The record itself looks the same whichever readings are the true ones, so somebody has to be asked. We go through eight disputes over a word, and then an overruling in the Supreme Court of the United States. The Court took back a holding of 1887 and said that its chief word no longer means what it meant then. We describe a bridge between two existing records, one that finds clashes and one in which people say who reads a word how, and follow one case all the way across it. In one small trial with invented authors, readers who were told what the authors had meant decided twelve cases of twelve, against four without. A plain glossary served them as well as the bridge. Corrections were not part of that trial.
+
+\textbf{Keywords:} verbal disputes; pseudo-agreement; ambiguity; shared memory; partial order; provenance; multi-agent systems.
+\end{minipage}\end{center}
+\vspace{1.2em}}]
+
+\section{The problem}
+
+In the spring of 1886 John Nix's firm brought tomatoes from the West Indies to New York. The Tariff Act of 1883 put a duty of ten per cent on vegetables and let fruit in free. The collector of the port, Hedden, charged the duty. Nix paid under protest and sued. The Supreme Court decided in 1893 that a tomato is the fruit of a vine, botanically speaking, but that in the common language of the people it is a vegetable, eaten at dinner and not as dessert. The duty stood (\emph{Nix v.~Hedden}, 149 U.S. 304). Nobody in that courtroom disagreed about tomatoes. They disagreed about which use of a word the Act had followed.
+
+In 1887 the same court held that a man tried on a faulty indictment had been tried without jurisdiction (\emph{Ex parte Bain}, 121 U.S. 1). In 2002 it took this back: \emph{Bain} was overruled as far as it had held that. But the Court also said that what \emph{Bain} had called jurisdiction ``is not what the term `jurisdiction' means today'' (\emph{United States v.~Cotton}, 535 U.S. 625). Did the later court correct the earlier one, or did it speak of something else by the same name?
+
+Now suppose that all these had written to a shared record. One enters that the tomato is a fruit, another that it is not. One enters that a faulty indictment is a matter of jurisdiction, another takes it back. A good record will show that the first two clash. It will show that the third claim has been withdrawn, by whom, and what they had seen when they did it. It will show exactly the same if the first two mean the same by \emph{fruit} and one of them is wrong, and if the last two mean the same by \emph{jurisdiction} and the matter is settled.
+
+A third case shows nothing at all. In 1999 one team delivered figures for the small thruster firings of a spacecraft on its way to Mars, and another team used them. They agreed on every number. The first meant pound-seconds, and the second read newton-seconds. The spacecraft was lost (Mars Climate Orbiter Mishap Investigation Board 1999).
+
+So a shared record needs answers to these questions:
+
+\begin{itemize}
+\item When two entries clash, do their authors disagree? When two agree, do their authors agree?
+\item When one entry takes back another, has the claim that was made been taken back?
+\item Who can say so, and on what grounds?
+\item What happens to the rest of the record when the answer is put back into it?
+\end{itemize}
+
+The first question is old, and much has been written about it (§\ref{sec:tried}). The second is the one we have not found treated, and this paper is built around it. The short answer is that a correction reaches only what was said in its own sense. If the sense differs, the claim still stands, and a clash that everybody took for settled may be open again.
+
+\subsection{Where the question comes from}
+
+An earlier paper describes a register for agents that write without seeing each other (Lonnert 2026b). It is built on a calculus in four volumes, of which the fourth proves what still stands in such a record (Lonnert 2026a). The register knows a claim by its spelling. That paper ends its list of limits with a question it leaves open: the register cannot see when one word is read in two ways, or when two names stand for one thing. Another record, built earlier, is made for just such questions (Lonnert 2026d). In it a contested word is audited, and only a person may say who holds which reading. The earlier paper suggested that the two be joined, and left it open whether each would keep its guarantees.
+
+This paper takes up that question. In short: the register finds where two authors clash, or where one has overruled another. The audit finds whether they mean the same by the word. The answer goes back to the register as spelling.
+
+Readers need not know either record. §\ref{sec:two} says what is used of them.
+
+\subsection{What the paper contains}
+
+\begin{itemize}
+\item Eight disputes over a word, from law, science, philosophy and engineering, entered in the register as written and as read (§\ref{sec:cases}).
+\item A way of stating the question, which is to spell every use of a word after its reading, and a theorem that lets each sense be judged by itself. Among claims, telling senses apart is harmless (§\ref{sec:readings}).
+\item What it does to corrections. To overrule is to mean the same, and a settled clash can return. We try this on an overruling of 2002, on a decision of 2005 that chose not to overrule, on a theorem of Cauchy's, and on a record that agents have written (§\ref{sec:back}).
+\item Proof that the guarantees of the record hold in every reading, and an asymmetry in what must be found out: two answers can show that a clash is real, but only all of them can show that it is verbal. And what is left when one sense is narrower than another, or excludes it (§\ref{sec:keep}).
+\item A design for the bridge, with one case followed all the way across (§\ref{sec:bridge}).
+\item What fifteen records written by agents leave open (§\ref{sec:trials}), and a first small trial of the bridge against a plain glossary, which did as well (§\ref{sec:woods}).
+\end{itemize}
+
+The theorems are short, and several are plain once stated. Their use is to say which parts of the bridge can be left to a program and which cannot.
+
+\section{Two records}\label{sec:two}
+
+\subsection{The register}
+
+The calculus keeps two things apart. The \textbf{register} is the set of pairs that are held, each of an object and a content. The \textbf{record} is the sequence of entries, each of them an act by a named author. The register may shrink; the record only grows. To \textbf{register} \pr{pluto}{planet} is to put that pair into the register. Pluto is then held under the content \emph{planet}, which is not to say that it is a planet. To \textbf{give up} the pair is to take it out again, and this can be done only while it is there. When we say in plain words that an author takes back a claim, this is what we mean. Anyone may do it, whoever registered the pair.
+
+The sign \n{} belongs to the content: \pr{pluto}{\n planet} holds Pluto under another content, \emph{not a planet}, and is not the same as giving up \pr{pluto}{planet}. An author can also \textbf{attend to} another's entry. This adds an entry to the record and leaves the register as it is, but it brings the other entry, with all that lay behind it, into the author's past. The calculus has other acts, which we do not need here. Where nothing turns on the difference, we also call the program that keeps both `the register'.
+
+An entry's \textbf{past} is its author's own earlier entries, the entries it cites, and their pasts. We write \past f for the past of $f$. The definition speaks only of entries and citations; we shall read it as `what the author of $f$ had seen'. The entry $f$ is not itself in it. The record is ordered only by this. Two entries neither of which is in the other's past are \textbf{concurrent}: neither author had seen the other's.
+
+What stands in such a record? We use the terms of \emph{Judging each act once} (Lonnert 2026c). An act can be \textbf{performed} if what it needs is there when its turn comes, and otherwise it \textbf{fails}. A give-up needs the pair to be registered. An \textbf{order} of some entries is a way of putting them one after another so that each comes after its own past. Concurrent entries can be put either way round, so a past may have several orders.
+
+An act is \textbf{stable} if it can be performed after every order of its own past, and \textbf{unstable} if it fails after some. Take four entries:
+\begin{enumerate}[itemsep=0pt,parsep=0pt,topsep=.25\baselineskip]
+\item Ann registers \pr{$x$}{$w$}.
+\item Bo, who has seen Ann's entry, gives the pair up.
+\item Cy, who has not seen Bo's entry, registers the same pair.
+\item Di, who has seen all three, gives the pair up.
+\end{enumerate}
+Can Di's act be performed? That depends on the order of Bo's entry and Cy's:
+\begin{itemize}[itemsep=0pt,parsep=0pt,topsep=.25\baselineskip]
+\item \emph{Bo before Cy.} The pair is registered when Di's turn comes, and Di can give it up.
+\item \emph{Cy before Bo.} The pair is gone, and Di's act fails.
+\end{itemize}
+Nothing in the record says which came first, so Di's act is unstable. Had Di seen only Ann's entry, the act would have been stable, since that past has one order and the pair is registered after it. An act is unstable, then, when it takes for settled something that its own past leaves open, or that its past rules out.
+
+An act can also be in trouble from outside its past. A concurrent entry $e$ \textbf{attacks} $f$ when $f$ fails after some order of
+\[K(e,f) = \past f \cup \past e \cup \{e\}.\]
+The sign $\cup$ puts sets together, and $\{e\}$ is the set with $e$ alone in it. So $K(e,f)$ is all that the author of $f$ had seen, all that the author of $e$ had seen, and $e$ itself. The question is whether $f$ could fail with nothing placed before it but its own past, and $e$ with its past. It is a question about order, not about what $f$'s author would have done on hearing of $e$.
+
+Take three entries:
+\begin{enumerate}[itemsep=0pt,parsep=0pt,topsep=.25\baselineskip]
+\item Ann registers \pr{$x$}{$w$}.
+\item Bo, who has seen Ann's entry, gives the pair up.
+\item Cy, who has seen Ann's entry but not Bo's, gives the pair up. Nor has Bo seen Cy's.
+\end{enumerate}
+Let $f$ be Cy's entry and $e$ Bo's. Then \past f holds Ann's entry, \past e holds it too, and $K(e,f)$ is Ann's entry and Bo's, besides the entries in which the two attend to hers. After these the pair is no longer registered, and Cy has nothing to give up. So Bo's entry attacks Cy's, and in the same way Cy's attacks Bo's.
+
+What stands is found in two steps:
+\begin{enumerate}[itemsep=0pt,parsep=0pt,topsep=.25\baselineskip]
+\item Strike every act that is unstable or attacked.
+\item Go through the rest, each after its own past, and strike whatever cannot be performed after every order of what is left of its past. An act needs the entries it cites, so it falls if one of them is struck.
+\end{enumerate}
+What is left is the \textbf{effective record}. There is only one, and in every order of it each act can be performed when its turn comes. In the last example both give-ups are struck, and Ann's claim stands. That it is enough to compare entries two by two, and that what is kept holds together in every order, rests on this condition:
+
+(P) \emph{For each thing it reads, an act needs one definite value.}
+
+An entry \textbf{writes} a pair when it registers it or gives it up. Among the entries of a set that write a pair, those that no other of them has in its past are called \textbf{maximal}. They are the ones that can come last, in some order. Whether a pair stands registered at the end is settled by the maximal writers among what was kept. If these are several and concurrent, and some register the pair and others give it up, the pair is \textbf{open}; the fourth volume calls this a residue. An object that stands registered both under a word and under its negation is a \textbf{clash}. This is not a notion of the calculus, to which the two are simply two pairs. It is the program that looks for them, by their spelling. The program reports clashes and open pairs, and says whose they are. It settles nothing by itself, and it derives nothing. In particular, \pr{pluto}{planet} by one author and \pr{pluto}{planet} by another are the same pair, whatever the two meant.
+
+\subsection{The audit}
+
+The audit record starts from a sentence, quoted as it was uttered. An agent or a person marks the word that the sentence turns on, and proposes readings of it. A reading that nobody can be named as holding should come off the list (Lonnert 2026e). Only a person may enter that somebody goes by a certain reading. An agent may propose a verdict, but it stays a proposal until a person has given one. There are five verdicts, the first of them in two forms, and one for none of them. Three outcomes concern us: the two sides mean different things and do not disagree (pseudo-disagreement); they mean different things and do not agree (pseudo-agreement); or they mean the same and disagree. Entries are signed and chained, so that none can be changed afterwards without its showing.
+
+Each record is strong where the other is weak. The register knows what each author had seen, and nothing about words. The audit knows words. It knows what each author had seen too, but it has no give-up of another's entry, and no test of whether an act still stands when somebody unseen has written against it.
+
+The register's weakness here is not an oversight in the program. In the calculus several authors share one stock of contents, and only the entries belong to somebody. No author has a stock of their own (Lonnert 2026f, Cor.~18.7). The record says whose each entry is, and cannot say whose each content is. The corollary is about what an author has to reason with, not about words. But it leaves the register with no place to write that this author, by this word, meant that content. The audit has such a place: the entry in which a person names who goes by a reading.
+
+\section{Eight disputes}\label{sec:cases}
+
+Table~\ref{tab:cases} shows eight disputes in the register. They are the groundwork: in all of them the authors only make claims, and nobody takes anything back. The disputes are real. The entries are ours, made from the sources, since none of the parties wrote in a register. In each case we first enter what was said, as it was said, and then again with each side's reading spelt out: \pr{tomato}{fruit\textsubscript{botany}} for one side, \pr{tomato}{\n fruit\textsubscript{table}} for the other.
+
+\begin{table*}[t]
+\small
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight}p{.17\textwidth}>{\RaggedRight}p{.31\textwidth}>{\RaggedRight}p{.21\textwidth}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+Dispute & The two readings & The register, as written & The register, with readings \\
+\midrule
+James's squirrel, 1907 & \emph{goes round}: passes north, east, south, west of it; passes its front, side, back, side & clash on \pr{man}{goes round} & nothing \\
+\emph{Nix v.\ Hedden}, 1893 & \emph{fruit}: in botany; at table & clash on \pr{tomato}{fruit}; clash on what the Act means & clash on what the Act means \\
+\emph{Frigaliment}, 1960 & \emph{chicken}: any age; young, for broiling and frying & clash on \pr{shipment}{chicken}; clash on what the contract means & clash on what the contract means \\
+Pluto, 2004 and 2006 & \emph{planet}: as a textbook used it; as Resolution B5 defines it & clash on \pr{pluto}{planet} & nothing \\
+N-rays, 1903–1904 & \emph{seen}: one reading, a spark or screen grows brighter & clash on \pr{N-rays}{seen} & the same clash \\
+\addlinespace[3pt]\midrule
+\emph{Raffles v.\ Wichelhaus}, 1864 & \emph{Peerless}: the ship of October; the ship of December & agreement on \pr{cotton}{ex Peerless} & nothing \\
+Mars Climate Orbiter, 1999 & \emph{impulse}: in pound-seconds; in newton-seconds & agreement on \pr{firing}{impulse $n$} & nothing \\
+\addlinespace[3pt]\midrule
+Element 43, 1925 & one element, two names: \emph{masurium}; \emph{element 43} & nothing & clash on \pr{element 43}{seen in 1925} \\
+\bottomrule
+\end{tabularx}
+\caption{Eight disputes in the register, first as written and then with each side's reading spelt out. The disputes are real, and the entries are made up from the sources. The output is the register's own, slightly shortened (\texttt{checks/cases.py}).}\label{tab:cases}
+\end{table*}
+
+\textbf{The squirrel.} William James (1907, Lecture II) came back from a walk to find a camping party divided. A squirrel clings to a tree trunk. A man walks round the tree, and the squirrel moves so as always to keep the trunk between them. Does the man go round the squirrel? He does if this means passing to the north of it, then the east, the south and the west. He does not if it means being first in front of it, then at its side, then behind it. Once the two are told apart, nothing is left to dispute. This is the pure case, and in the register nothing remains of it.
+
+\textbf{The tomato and the chicken.} In \emph{Frigaliment} a Swiss buyer had ordered chicken from a New York seller and got birds fit for stewing. The buyer said that \emph{chicken} meant a young bird. The seller said that it meant a bird of the kind, of any age. Judge Friendly found that the buyer had not proved the narrower sense (190 F. Supp. 116). In this case, as in Nix's, the clash about the goods disappears with the readings. The clash about the contract, or about the Act, does not. That clash was the lawsuit. It is what Plunkett and Sundell say should be expected: the parties agree on the facts and disagree about which use is to count. In a register the second disagreement has to be an entry of its own, about the text. If it is never entered, clearing the first one hides it.
+
+\textbf{Pluto.} A textbook of 2004 calls Pluto the ninth planet. The International Astronomical Union (2006) adopted a definition with three conditions, and Pluto fails the third: it has not cleared the neighbourhood around its orbit. The textbook cannot have meant that definition, which did not exist. The clash goes. What is left is the question of what the next textbook should say, and nobody has entered it.
+
+It is natural to say that the meaning of \emph{planet} changed in 2006. The calculus behind the register does not put it so. In it a content never changes. What changes is which contents things are registered under, and the book shows this for the whale, which was once classed with the fishes (Lonnert 2026f, Prop.~9.2 and Cor.~9.3). We read Pluto in the same way: there are two contents, the textbook's and the Union's, and the word passed from one to the other. The textbook's claim was not made false by a vote, nor did it come to say something new. That is why the two uses need two spellings, and why the old entry can be left as it is.
+
+\textbf{N-rays.} Not every clash is about a word. Blondlot reported in 1903 a new radiation that made a faint spark a little brighter. Wood visited the laboratory in 1904, saw no such thing, and secretly removed a prism without its making any difference to what the observers said they saw (Wood 1904). Both meant the same by seeing the rays. The clash stands, as it should.
+
+\textbf{Two ships.} In \emph{Raffles v.\ Wichelhaus} (1864, 2 H. \& C. 906) cotton was sold ``to arrive ex Peerless from Bombay''. There were two ships called \emph{Peerless}. The buyer meant the one that sailed in October, the seller the one that sailed in December. Judgment was given for the buyer, who had refused the cotton. In the register the two sides have entered the same pair, and it reports agreement. Here a name has two readings, and the respelling is done in the same way. It shows two separate claims, though a cargo cannot have come by both ships. We return to this in §\ref{sec:related}.
+
+\textbf{The orbiter.} The mishap report gives as root cause that a file of thruster data was in pound-seconds where the interface specification required newton-seconds, a factor of 4.45. Here there was no lack of a definition. The reading had been laid down, and one side did not follow it. A shared record would have shown the two teams in agreement. Nothing in it would have prompted the question.
+
+\textbf{Element 43.} In 1925 Noddack, Tacke and Berg announced that they had found element 43, and named it \emph{masurium}. Others could not repeat it. The element was made in 1937, and in 1947 named \emph{technetium}. An entry that masurium was seen in 1925 and an entry that element 43 was not seen in 1925 do not meet in the register, since they are about differently spelt objects. Here the remedy goes the other way. Two names must be brought together, not one word split, and what this brings out is a real disagreement.
+
+\textbf{A warning.} That a dispute is verbal can itself be disputed. In the eighteenth century the followers of Leibniz and of Descartes quarrelled over whether the force of a moving body goes as its speed or as the square of it. D'Alembert called it a dispute of words. Iltis (1970) argues that this did not settle it, and that more than words was at stake. The verdict is a claim like any other. It needs an author, and somebody must be able to contest it.
+
+\section{Reading by reading}\label{sec:readings}
+
+\subsection{Spelling out}
+
+Let \rec{} be a record of registrations, give-ups and attendings, and $w$ a word. A \textbf{use} of $w$ is an entry that writes some pair \pr{$x$}{$w$} or \pr{$x$}{\n $w$}. We say that it is \emph{about} $x$. A \textbf{reading} $r$ gives each use a sense. The \textbf{respelt} record \rr{} has the same entries by the same authors in the same order, with $w$ replaced by $w_{r(e)}$ in each use $e$. Here $r(e)$ is the sense that $r$ gives to the use $e$, and $w_{r(e)}$ is the word marked with that sense. If the senses are numbered, and $r$ gives Ann's use sense~1 and Bo's sense~2, then Ann's \pr{tomato}{fruit} becomes \pr{tomato}{fruit\textsubscript{1}} and Bo's \pr{tomato}{\n fruit} becomes \pr{tomato}{\n fruit\textsubscript{2}}. The two no longer meet. Table~\ref{tab:signs} collects the signs.
+
+\begin{table}[t]
+\small
+\begin{tabularx}{\columnwidth}{@{}>{\RaggedRight}p{.25\columnwidth}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+Sign & In words \\
+\midrule
+\pr{$x$}{$w$} & $x$ is registered under $w$ \\
+\pr{$x$}{\n $w$} & $x$ is registered under not-$w$ \\
+$e$, $f$, $z$ & entries \\
+\past f & the past of $f$: what its author had seen \\
+$\{e\}$ & the set with $e$ alone in it \\
+$\cup$ & put together: all that is in the one, the other or both \\
+$K(e,f)$ & $\past f \cup \past e \cup \{e\}$: what both authors had seen, and $e$ \\
+\addlinespace[3pt]\midrule
+\rec & the record as written \\
+$r$ & a reading: it gives each use a sense \\
+$r(e)$ & the sense that $r$ gives to the use $e$ \\
+$w_k$ & the word $w$ in sense $k$ \\
+\rr & the record respelt: each use has its sense marked \\
+\bottomrule
+\end{tabularx}
+\caption{The signs used in this section.}\label{tab:signs}
+\end{table}
+
+Only sameness matters. If two readings put the same uses together, their respelt records differ in nothing but the names of the senses. If all uses have one sense, \rr{} is \rec{} again. So a reading is a way of sorting the uses into groups, and nobody has to supply a definition for the question to be asked.
+
+A give-up may fail over its own past in \rr{} although it did not in \rec{}. It then stays in its place, unstable, and is struck. This is the convention of \emph{Judging each act once}: we ask what the record as written amounts to, not what its authors would have written instead.
+
+\subsection{The record cannot tell}
+
+The first thing to see is what the record does \emph{not} say. \rec{} is the same whichever $r$ is the true one. For a clash between two authors, one reading keeps it and another removes it. Nothing in \rec{} speaks for either. More than that, it is always possible to remove it.
+
+\begin{proposition}[dissolving is cheap]\label{p:cheap}
+Let every entry in \rec{} be a registration, and let no author have registered the same object both under $w$ and under \n $w$. Let $r$ be the reading in which each author uses $w$ in one sense, and no two authors use it in the same sense. Then no clash on $w$ is left in \rr{}: there is no object $x$ and no sense $k$ such that both \pr{$x$}{$w_k$} and \pr{$x$}{\n $w_k$} are registered.
+\end{proposition}
+\begin{proof}
+A clash needs \pr{$x$}{$w_k$} and \pr{$x$}{\n $w_k$} for one $k$, that is, the word and its negation in the same sense. Uses in sense $k$ all have one author, and that author has not registered both.
+\end{proof}
+
+So the fact that a disagreement \emph{could} be verbal is no evidence that it is. A program that is told to look for readings will always find enough of them. This is the reason for the audit's rule that a reading must have somebody who holds it.
+
+\subsection{Each reading by itself}
+
+The next result carries the rest. It says that a record, once respelt, falls apart into pieces that do not disturb each other.
+
+\begin{theorem}[each reading by itself]\label{t:parts}
+Let $r$ be a reading, $k$ a sense, and $q$ one of the pairs \pr{$x$}{$w_k$} and \pr{$x$}{\n $w_k$}. Let $S$ be the set of entries that write $q$ in \rr{}, taken as a record of their own, in the order they have in \rec{}. Then an entry of $S$ is kept in \rr{} just when it is kept in $S$, and $q$ is registered, given up or open at the end of the one as at the end of the other.
+\end{theorem}
+
+In words: to find out what becomes of one claim in one sense, pick out the entries that make that claim, or give it up, in that sense. Forget the rest of the record and judge these alone. The answer is the same.
+
+The reason is that a claim, once made, needs nothing, and that a give-up needs only that its own pair be registered. So nothing but another give-up of the same pair can make it fail, and that one is among the entries picked out. The proof goes through the three judgements in turn: over an entry's own past, against each concurrent entry, and over what was kept.
+
+\begin{proof}
+An act in $S$ needs nothing, if it registers $q$, or needs $q$ registered, if it gives $q$ up. It cites nothing. So only give-ups can fail, and only through $q$. After the orders of a set of entries, $q$ has the values given by those of its writers that are maximal in the set (Lonnert 2026c, Lemma~1), or is unregistered if there are none. In what follows ``writer'' means a member of $S$.
+
+\emph{Stable.} Whether a give-up $f$ is stable depends on the maximal writers in \past f, and these are the same in $S$.
+
+\emph{Attacked.} If $e$ in $S$ attacks $f$ in $S$, it attacks it in \rr{}, since $K(e,f)$ has the same writers in both. Conversely, let some $e$ in \rr{} attack a stable $f$. Then a maximal writer $z$ in $K(e,f)$ gives $q$ up, or $K(e,f)$ has no writers. The second is impossible: \past f lies in $K(e,f)$ and has a writer, as $f$ is stable. So $q$ is given up by $z$, and we show that $z$ itself attacks $f$. If $z$ were in \past f, it would be maximal among the writers there too, and $f$ would not be stable. So $z$ is $e$ or lies in \past e, and not in \past f. Nor is $f$ in \past z, since it is not in \past e. So $z$ and $f$ are concurrent. What lies behind $z$ lies behind $e$, or $z$ is $e$, so $K(z,f)$ lies in $K(e,f)$. Therefore $z$ is maximal among the writers in $K(z,f)$ as well, and $z$ attacks $f$. And $z$ is in $S$.
+
+\emph{Kept.} So the same members of $S$ are stable and unattacked in both. Going upwards, whether such an $f$ is kept depends on the maximal writers among what has been kept in \past f, and by induction these are the same. The value of $q$ at the end depends on the maximal writers that were kept.
+\end{proof}
+
+So nothing passes from one pair to another. If we were wrong about one use, and move it to another sense, only two pairs can be affected: the one it wrote before and the one it writes now. Every other pair comes out as it did. The readings can therefore be found out a few at a time, and a mistake about one of them does not spread. Two corollaries say what this means for clashes.
+
+\begin{corollary}[only the uses about the object matter]\label{c:local}
+Whether there is a clash on \pr{$x$}{$w$}, or an open pair, depends only on how the uses about $x$ are sorted. How others use the word, about other things, makes no difference.
+\end{corollary}
+
+\begin{corollary}[among claims, telling apart is harmless]\label{c:claims}
+In a record of registrations, there is a clash on $x$ in \rr{} just when some registration of \pr{$x$}{$w$} and some registration of \pr{$x$}{\n $w$} have the same sense. So a finer reading never adds a clash, and a coarser one never removes one.
+\end{corollary}
+\begin{proof}
+Registrations need nothing, so all are kept, and each pair that is written stands.
+\end{proof}
+
+Read from the other end, the second corollary covers element 43. To give two names to one object is to make the sorting coarser, and among claims this can only bring clashes out. The two operations are mirror images. Splitting a word can lose a disagreement, and joining two names can find one.
+
+\section{Corrections}\label{sec:back}
+
+So far the authors have only made claims. Now some of them take claims back.
+
+\subsection{To overrule is to mean the same}
+
+One would expect the first half of Corollary~\ref{c:claims} to hold in general: tell the senses apart, and disagreements can only go away. It does not. Let Ann register \pr{$x$}{$w$} and Bo register \pr{$x$}{\n $w$}. Cy has seen both and gives up Ann's pair. As written, the clash is settled, and Bo's claim stands. Table~\ref{tab:five} shows the five ways of sorting the three uses.
+
+\begin{table}[t]
+\small
+\begin{tabularx}{\columnwidth}{@{}>{\RaggedRight}p{.36\columnwidth}>{\RaggedRight}p{.2\columnwidth}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+Who reads alike & Cy's act & What stands \\
+\midrule
+Ann, Bo and Cy & kept & Bo's claim \\
+Ann and Cy & kept & Bo's claim \\
+Bo and Cy & struck & both claims, no clash \\
+nobody & struck & both claims, no clash \\
+Ann and Bo & struck & \textbf{both claims, and they clash} \\
+\bottomrule
+\end{tabularx}
+\caption{Ann registers \pr{$x$}{$w$}, Bo registers \pr{$x$}{\n $w$}, and Cy, who has seen both, gives up \pr{$x$}{$w$}. The five ways of sorting their uses of $w$.}\label{tab:five}
+\end{table}
+
+Take the last row, and let \pr{$x$}{$w$} say that the tomato is a fruit. Ann and Bo both speak as botanists: Ann says that it is, Bo that it is not. Cy reads them, thinks of what is served for dessert, and takes Ann's claim back, meaning to side with Bo. But Ann never said that the tomato is a fruit \emph{at table}. Cy's act has nothing to take back, and is struck. Ann and Bo still disagree about the botany, though the record as written says that Ann's claim is gone.
+
+\begin{proposition}[to overrule is to mean the same]\label{p:overrule}
+If a give-up of \pr{$x$}{$w$} is kept in \rr{}, some entry in its past registers \pr{$x$}{$w$} in the same sense.
+\end{proposition}
+\begin{proof}
+It needs \pr{$x$}{$w_k$} registered, where $k$ is its own sense. The record begins with nothing registered, so an entry before it must have registered that pair.
+\end{proof}
+
+To draw a distinction is to say that two uses of a word, so far read alike, have different senses. What that does depends on the two entries it comes between. Say that one author means the botanist's fruit and the other the cook's:
+\begin{itemize}[itemsep=0pt,parsep=0pt,topsep=.25\baselineskip]
+\item \emph{Between a claim and a denial} it takes away a clash. Ann says that the tomato is a fruit, Bo that it is not, and both can be right.
+\item \emph{Between two claims} it takes away an agreement. Ann and Bo both say that it is a fruit, but they have made two claims, not one.
+\item \emph{Between a claim and its give-up} it takes away the correction. Cy's act fails, and Ann's claim is back, with any clash it was in.
+\end{itemize}
+In a list of opinions only the first two can happen, and there a distinction only separates. The third needs a record of acts, where one entry does its work \emph{on} another. So a distinction can end a dispute, and it can also open one that was thought to be closed.
+
+An author who registers a claim of their own runs no such risk. A registration needs nothing, so it is kept in every reading. The Union of 2006 could not have taken back what the textbook had said, if it was speaking in a sense that it had only just laid down. What it could do was to register its own claim, and leave the old one standing, about something else. So there are two things to ask of anyone who corrects: whose claim is it that you take back, and do you mean by the word what they meant?
+
+\subsection{An overruling}\label{sec:cotton}
+
+The case from the beginning can now be entered. Let the object be a defect in an indictment, and let \emph{jurisdictional} say of it that it deprives the court of jurisdiction. Table~\ref{tab:over} has the entries. Again they are ours, made from the opinions.
+
+\begin{table}[t]
+\small
+\begin{tabularx}{\columnwidth}{@{}>{\RaggedRight}p{.235\columnwidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight}p{.17\columnwidth}@{}}
+\toprule
+Author & Entry & Had seen \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{An indictment with a defect}} \\
+\emph{Bain}, 1887 & registers \pr{defect}{jurisdictional} & – \\
+\emph{Lamar}, 1916 & registers \pr{defect}{\n jurisdictional} & – \\
+Fourth Circuit, 2001 & registers \pr{defect}{jurisdictional} & – \\
+\emph{Cotton}, 2002 & gives up \pr{defect}{jurisdictional} & all three \\
+\addlinespace[3pt]\midrule
+\multicolumn{3}{@{}l}{\emph{Pluto, first run}} \\
+Tombaugh & registers \pr{pluto}{planet} & nobody \\
+Union & registers \pr{pluto}{\n planet} & Tombaugh \\
+Textbook & registers \pr{pluto}{planet} & Tombaugh \\
+Commission & gives up \pr{pluto}{planet} & all three \\
+\bottomrule
+\end{tabularx}
+\caption{Two corrections of the same shape. The entries of the first are made up from the opinions, and those of the second were written by agents (§\ref{sec:pluto}). A dash means that we have not entered what the author had seen. It makes no difference here, since a registration needs nothing.}\label{tab:over}
+\end{table}
+
+\textbf{What was said.} In \emph{Bain} an indictment had been changed after the grand jury returned it. The Court held that the trial court's jurisdiction was then gone, and that the prisoner was to go free. In \emph{Lamar} (240 U.S. 60, 64–65) Justice Holmes wrote that the objection that an indictment charges no crime ``goes only to the merits of the case''. In 2001 a court of appeals, the Fourth Circuit, found that an indictment had left out a quantity of drugs on which the sentences rested. It held that a court is without jurisdiction to sentence for an offence that the indictment does not charge (261 F.3d 397, 404–405). In \emph{Cotton} the Supreme Court reversed this. It wrote: ``Insofar as it held that a defective indictment deprives a court of jurisdiction, \emph{Bain} is overruled.''
+
+\textbf{What was meant.} The Court gave the two senses itself. Today the word stands for a court's power, by statute or constitution, to decide the case. In 1887 it was wider. At that time the Supreme Court could reach the errors of a criminal trial only through habeas corpus, and only if they were errors of jurisdiction, and so the word was stretched to cover errors that the Court wished to correct.
+
+As written, the register shows a clash that has been settled. \emph{Cotton} has taken back the claim, and \emph{Lamar}'s stands. With readings it depends on who goes with whom:
+
+\begin{itemize}
+\item \emph{All four alike.} The register was right. The claims of 1887 and 2001 are both taken back.
+\item \emph{Bain apart, the other three alike.} The overruling is performed, but what it takes back is the claim of the Fourth Circuit. \emph{Bain}'s stands untouched, about something else, and there is no clash.
+\item \emph{Bain and the Fourth Circuit in the old sense, Lamar and Cotton in the new.} The overruling is struck, since nobody had made the claim that it gives up. All three claims stand, and none of them clash.
+\item \emph{Cotton in a sense of its own, the other three alike.} The overruling is struck, and the clash is back.
+\end{itemize}
+
+\textbf{Which was it?} The opinion does not settle it. That \emph{Bain}'s concept is not what the word means today speaks for the second or the third. But the Court also says that the old analysis in terms of jurisdiction was mistaken in the light of later cases such as \emph{Lamar}, and this is how one speaks of an error, in one sense shared by all. Nothing we have read speaks for the fourth. Between the second and the third it is the Fourth Circuit that would have to be asked. Its words about being without jurisdiction to impose a sentence sound like power, and so like the second, but it had them from a line of thought that the Supreme Court traces to \emph{Bain}.
+
+On the second and the third, then, the entry that names \emph{Bain} does not touch what \emph{Bain} said in its own sense. This is no complaint against the Court. An overruling does more than take back a claim. It decides which case is to be followed, and that decision is good whatever the word meant in 1887. In the register it is a thing of its own, like the question of what the Act meant by \emph{fruit}, and has to be entered as such. The danger is for a later reader, who sees one entry struck out by another and concludes that the two were about the same.
+
+\subsection{A corrector who asked first}
+
+Three years later the Court met the same trouble and did otherwise. In \emph{United States v. Robinson} (361 U.S. 220, 1960) it had called a time limit in the rules of criminal procedure ``mandatory and jurisdictional''. Was such a limit then beyond waiver? The court of appeals in \emph{Eberhart v. United States} (546 U.S. 12, 2005) felt bound by the words as long as \emph{Robinson} was not expressly overruled. The Supreme Court answered that \emph{Robinson} need not be overruled. The limits are strict, and must be kept when the other side insists on them, and this was all that the decision had turned on. They do not concern the court's power. The word had been used loosely, and should be kept for that power from now on.
+
+In the register this is a new claim in a stated sense, with no giving up. As written it clashes with \emph{Robinson}'s. With the readings spelt out both stand and nothing clashes (\texttt{checks/corrections.py}). It is also a small example of what an unread word costs: a later court had followed the word, and not what had been meant by it.
+
+\subsection{When historians cannot agree}
+
+That a corrector and a claim read a word alike can itself be in dispute, and stay so. In 1821 Cauchy stated that if a series of continuous functions converges, its sum is continuous. Certain series of sines seem to refute it. In 1853 he came back to the theorem with a stronger condition, that the sum of the terms far out in the series should \emph{always} become infinitely small. Had he taken back the claim of 1821, or said more clearly what he had meant? Bascelli et al.\ (2017), from whom we have this, note that it is debated. Schubring, as they report him, calls such results of Cauchy's errors. Laugwitz holds that they are correct when read with Cauchy's own concepts, in which there are infinitely small quantities. On how Cauchy should be read they side with Laugwitz.
+
+If the first is right, the man of 1853 and the man of 1821 mean the same by \emph{converges}, and the later act is a give-up. If the second is right, there was nothing to give up. Here everyone has the texts, the author is one and the same, and the reading is still open after a century and a half. A bridge must be able to leave it so.
+
+\subsection{A correction by agents}\label{sec:pluto}
+
+The second half of Table~\ref{tab:over} was not made up by us. It comes from one of the fifteen records described in §\ref{sec:trials}, in which agents took the parts of authors and wrote from packets of sources. Tombaugh and a textbook register Pluto as a planet. The Union registers that it is not. This makes a clash, and a last author, called the Commission, who had seen all three, then gave up \pr{pluto}{planet}. With that the clash was settled. It is the case of Ann, Bo and Cy, with one more author on Ann's side, and it has the shape of \emph{Cotton}.
+
+Four uses can be sorted in 15 ways. The correction is performed when its author reads the word as one of the two whose claim it takes back, and otherwise fails. The clash is there when the one who denied the claim reads the word as one of those two, and that very sense has not been taken back. For both halves of the table this gives:
+
+\begin{itemize}
+\item 6 ways in which the correction is performed and there is no clash, as when all four read alike;
+\item 4 in which it fails and there is no clash, as when all four read differently;
+\item 3 in which it fails and the clash is back, as when the first three read alike and the last does not;
+\item 2 in which it is performed and the clash is back all the same. In one of them Tombaugh and the Union share one sense, and the textbook and the Commission another. The Commission has then taken back the textbook's claim, and the dispute was with Tombaugh.
+\end{itemize}
+
+So in 5 ways of 15 the register shows a clash as settled when it is not. This counts ways, and says nothing of how likely each is. Nobody has yet been asked which of them holds.
+
+\section{Keeping the record, and asking}\label{sec:keep}
+
+\subsection{What is kept}
+
+\begin{proposition}[the guarantees hold in every reading]\label{p:kept}
+For every reading $r$, the effective record of \rr{} is unique, and each act in it can be performed in every order of it.
+\end{proposition}
+\begin{proof}
+\rr{} has the entries and the order of \rec{}. Each of its acts reads at most one pair, and needs one definite value of it, so (P) holds. Theorems~3 and~4 of \emph{Judging each act once} need nothing more.
+\end{proof}
+
+One temptation is ruled out by the same condition. It might seem kind to let an author who is unsure write ``I give up \pr{$x$}{$w$}, in whichever sense it was meant''. Such an act is content if any one of several pairs is registered. It breaks (P), and then acts can no longer be judged one against one, and striking what fails no longer leaves something that holds together (Lonnert 2026c, §4). So a sense has to be fixed when an act is written, or left out and asked about later. It cannot be written as an alternative.
+
+The audit is not affected either. The register enters it only as a text that can be quoted, and no rule of the audit depends on what the text is.
+
+\subsection{Whom to ask}\label{sec:ask}
+
+In practice nobody knows $r$. The audit says some things about it: that these two authors go by the same reading, that those two do not. Let the \textbf{open readings} be those that fit all it has said so far. Then a clash or an open pair is
+
+\begin{itemize}
+\item \textbf{real}, if it is there in every open reading;
+\item \textbf{verbal}, if it is there in none;
+\item \textbf{undecided} otherwise.
+\end{itemize}
+
+At the start every clash between two authors is undecided. Each answer from the audit removes some readings. As long as answers are only added, and some reading is left, what was found real stays real and what was found verbal stays verbal. An answer that is withdrawn or corrected can of course undo this.
+
+\begin{proposition}[two answers or all of them]\label{p:ask}
+In a record of registrations, let some entries register \pr{$x$}{$w$}, the claims \emph{for}, and others \pr{$x$}{\n $w$}, the claims \emph{against}, with no entry doing both. To know that the clash is real it is enough to know of one claim for and one against that they read $w$ alike. To know that it is verbal, one must know of every claim for and every claim against that they do not.
+\end{proposition}
+\begin{proof}
+Both parts restate Corollary~\ref{c:claims}. If there is an open reading in which some claim for and some claim against have the same sense, the clash is there in that reading.
+\end{proof}
+
+So it is cheaper to show that a disagreement is real than that it is verbal. The first takes two people. The second takes everyone on both sides, and a new entry by a new author makes the question undecided again. This fits the manual's advice that a verdict of pseudo-disagreement holds only as long as nothing turns on the word (Lonnert 2026e, §E.1). It also says something about what a program can safely do: it can list exactly who has to be asked, and it can say when enough of them have answered.
+
+`Verbal' means here only that no claim and denial share a sense. Two different senses can still be related, and then a disagreement may be left that the respelling does not show (§\ref{sec:related}).
+
+For agreement the matter is turned about. Two entries of the same pair agree in truth if their authors read the word alike. No clash points to them, so nothing in the register says that they should be asked.
+
+\subsection{When the senses are related}\label{sec:related}
+
+So far two senses have been the same or different, and no more. But one can be \textbf{narrower} than another: whatever falls under the first falls under the second. Or the two can \textbf{exclude} each other: nothing falls under both. Two of the cases in §\ref{sec:cases} show what this does.
+
+\begin{itemize}
+\item \emph{Chicken.} A young bird is a bird, so the buyer's sense is narrower than the seller's. The seller says yes in the wide sense and the buyer no in the narrow. Both can be right, and the clash about the goods is gone, as we said. Turn it round, with a yes in the narrow sense and a no in the wide, and both cannot be right. Yet the respelt record shows no clash.
+\item \emph{Peerless.} The two sides agree in the word. But a cargo that came by the October ship did not come by the December ship. The senses exclude each other, so what looked like agreement is a disagreement.
+\end{itemize}
+
+We call such a statement, that one sense is narrower than another or that two exclude each other, a \textbf{link}. No program can find links in the spelling. Somebody has to claim them. The second volume of the calculus treats the case of light, which was held to be a wave and a particle while it was also held that nothing is both. It places `nothing is both' neither in what was registered of light nor in the record of who did what. It is a commitment of its own, to be written \pr{$\varnothing$}{wave $\wedge$ particle}, and it can be false (Lonnert 2026f, ch.~20). We can write our links in the same way. That $w_1$ and $w_2$ exclude each other is \pr{$\varnothing$}{$w_1 \wedge w_2$}, and that $w_1$ is narrower than $w_2$ is \pr{$\varnothing$}{$w_1 \wedge \neg w_2$}: nothing is the first without being the second.
+
+Once claimed, links can be used by a program. Say that a sense \emph{lies within} another if it is the same, or narrower by one link or a chain of them. Two claims about $x$ \textbf{clash through the links} if
+
+\begin{itemize}
+\item one says yes in a sense that lies within the sense in which the other says no; or
+\item both say yes, in senses that lie within two that exclude each other.
+\end{itemize}
+
+\begin{proposition}[links find what is left]\label{p:links}
+Let \rr{} be a respelt record, with some links between its senses, such that every sense could have something under it without breaking a link. The links are not acts in \rr{}, and so change neither what is kept nor what is registered at the end. And the claims about $x$ registered at the end can all be true together, with every link obeyed, just when no two of them clash, in one sense or through the links.
+\end{proposition}
+\begin{proof}
+The first part is plain. For the second, two claims that clash cannot both be true. Suppose then that no two clash. Let $x$ fall under exactly those senses that some registered yes lies within. Then every yes is true. Every no is true, or it would clash with a yes. Every link of the first kind is obeyed, since what lies within the narrower sense lies within the wider. And so is every link of the second kind, or two claims of yes would clash, or one yes would lie within two senses that exclude each other, and nothing could fall under it.
+\end{proof}
+
+So it is enough to compare the claims two by two, and nothing is missed that the links could show. For the three verdicts of §\ref{sec:ask} it means this. What was real stays real. But a verdict of \emph{verbal} now takes more. Of each claim for and each claim against one must know not only that the senses differ, but also that the sense of the yes is not narrower than the sense of the no. And an agreement in the word is worth a question too, if its senses may exclude each other.
+
+Proposition~\ref{p:cheap} seemed to leave a way out: whoever is contradicted can claim a sense of their own. The way is narrower than it looks. Somebody must hold the sense. And if it is linked to the other's sense, the clash can come back, as it does when one says yes to \emph{young chicken} and the other no to \emph{chicken}. Whoever denies every link does get away, but at a price: what they say no longer denies what the other said. They have left the dispute, and not won it.
+
+A link is itself open to dispute, and a wrong one makes a disagreement where there was none. So links should be entered as readings are, by a person who holds them, and a clash found through a link should be shown together with the link. The bridge does not do this yet.
+
+\section{The bridge}\label{sec:bridge}
+
+The two records stay two. Nothing is copied from one into the other as if it had been written there. What crosses is written by a named author, each time.
+
+\begin{figure}[t]
+\centering\small
+\begin{tikzpicture}[>={Stealth[length=2mm]},b/.style={draw,rounded corners=2pt,align=center,text width=.36\columnwidth,minimum height=11mm}]
+\node[b] (a) at (0,0) {\textbf{Register}\\ a clash on \pr{$x$}{$w$}};
+\node[b] (c) at (.55\columnwidth,0) {\textbf{Audit}\\ entries quoted,\\ $w$ marked};
+\node[b] (d) at (.55\columnwidth,-2.5) {\textbf{Audit}\\ a person says who\\ reads $w$ how};
+\node[b] (e) at (0,-2.5) {\textbf{Register}\\ new entries, in\\ \pr{$x$}{$w_1$}, \pr{$x$}{\n $w_2$}};
+\draw[->] (a) -- node[above]{1} (c); \draw[->] (c) -- node[right]{2} (d);
+\draw[->] (d) -- node[below]{3} (e); \draw[->] (e) -- node[left]{4} (a);
+\end{tikzpicture}
+\caption{The way round. The register finds the clash and lists whom to ask (1). People answer in the audit (2). The answer goes back as entries by the authors concerned (3), and the register is read again (4).}\label{fig:bridge}
+\end{figure}
+
+\textbf{1. From clash to question.} A program lists the clashes and open pairs, and the give-ups that settled one. For each it finds the entries whose readings decide whether it is there. By Corollary~\ref{c:local} it need only look at the uses about that object. It puts those entries into the audit as quotations, with their numbers and hashes, and marks the word.
+
+\textbf{2. From question to answer.} Readings are proposed, by an agent or a person. A reading that nobody holds is dropped. A person enters who goes by which, preferably on a passage that shows it. This step is the only source of evidence in the whole round, by Proposition~\ref{p:cheap}, and no program may take it.
+
+\textbf{3. From answer to spelling.} The old entries are not changed. An author who agrees that they meant $w_1$ registers \pr{$x$}{$w_1$} as a new entry. The glossary of the register, which gives a line on what each content means, gets one line for each sense, and that line can name the entry in the audit. Until then, the bridge can only \emph{report} what the register would show if the answers were spelt out. That report is \rr{}, and Proposition~\ref{p:kept} says that it is a record like any other.
+
+\textbf{4. Reading again.} Three things must be looked for. Has the clash gone? Has a give-up lost what it gave up, so that an older clash is back? And is there now a disagreement about the word itself, which wants an entry of its own?
+
+\textbf{Agreement.} The bridge should also be able to start from an agreement. It cannot ask about them all. The orbiter suggests where to begin: with what one author has taken from another and is about to act on.
+
+\subsection{One wood, all the way round}\label{sec:lime}
+
+This example comes from the trial in §\ref{sec:woods}. The authors in it are invented, and agents answered for them. Edda, an archivist, and Marit, a warden, fill in forms about a county's woods. One box on the form is \emph{old}. A forester will act on what they wrote: old woods are to be left standing, and by an old wood the order means one that is shown on the county map of 1650. Table~\ref{tab:lime} follows two of the woods.
+
+\begin{table}[t]
+\small
+\begin{tabularx}{\columnwidth}{@{}>{\RaggedRight}p{.17\columnwidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+ & Lime & Willow \\
+\midrule
+As written & [7] Edda \pr{lime}{old}\newline [33] Marit \pr{lime}{\n old} & [6] Edda \pr{willow}{old}\newline [26] Marit \pr{willow}{\n old} \\
+\addlinespace[3pt]
+1 The question & Do [7] and [33] read \emph{old} alike? & Do [6] and [26] read \emph{old} alike? \\
+\addlinespace[3pt]
+2 The answers & Edda: the map\newline Marit: the rings & Edda: the map\newline Marit: the map \\
+\addlinespace[3pt]
+3 New entries & [43] Edda \pr{lime}{old\textsubscript{map}}\newline [60] Marit \pr{lime}{\n old\textsubscript{rings}} & [42] Edda \pr{willow}{old\textsubscript{map}}\newline [55] Marit \pr{willow}{\n old\textsubscript{map}} \\
+\addlinespace[3pt]
+4 Read again & nothing & a clash on \pr{willow}{old\textsubscript{map}} \\
+\midrule
+The forester & \emph{leave} & \emph{not known} \\
+\bottomrule
+\end{tabularx}
+\caption{Two woods on their way over the bridge, from the files of the trial. The numbers are those of the entries. In the files a sense is marked with the beginning of a hash, where we write \emph{map} and \emph{rings}.}\label{tab:lime}
+\end{table}
+
+As written the two woods look alike: Edda says yes and Marit says no. The program puts the same question about both. Edda's \emph{old} means that the map of 1650 shows trees at the place. Marit uses the word in two ways, one for each district. About willow, Marit's \emph{old} goes by the map, as Edda's does. About lime, it goes by the number of rings in a core from the thickest trunk. Had the program asked Marit only once what \emph{old} means, one answer would have been used for both woods, and for one of them it would have been wrong. So it asks about each entry: what did you mean by \emph{old} here?
+
+The old entries stay. Four new ones are written, each spelt after its reading. When the register is read again there is nothing between the two about lime. The map shows a wood there, and its thickest trunk has 88 rings. Both can be true, and the forester, whose order goes by the map, leaves it. About willow the clash is still there. Edda and Marit have looked at the same sheet, and one sees trees where the other sees reeds. No reading will help with that. Somebody has to look at the map again.
+
+\subsection{The verdicts, seen from the register}
+
+An audit can end in five verdicts, the first of them in two forms. Which of them could the register have led us to? Table~\ref{tab:verdicts} gives the answer for a small case of each. The examples here are again about woods, and made up.
+
+Three concern two authors who use the same word of the same thing, and these the register can show:
+
+\begin{itemize}
+\item \textbf{1a, pseudo-disagreement.} One says that the wood is old, by the map, and the other that it is not, by the rings. As written this is a clash. With the readings spelt out it is gone.
+\item \textbf{2, real disagreement.} One says old and the other not old, and both go by the map. This is a clash as written, and it is still there with the readings.
+\item \textbf{1b, pseudo-agreement.} Both say that the wood is old, one by the map and the other by the rings. As written they agree. With the readings they have made two different claims, each with one author.
+\end{itemize}
+
+So a clash is either 1a or 2, and the bridge is there to tell which. An agreement may hide a 1b, but nothing in the register warns of it.
+
+The other three leave no trace, before or after, since in none of them does one author deny what another has claimed:
+
+\begin{itemize}
+\item \textbf{3, equivocation.} A word changes its sense within one argument. This wood is old, by the map; old woods have thick trunks, by the rings; so this wood has thick trunks. The register can hold each claim, but not the step from one to the next, and the fault is in the step.
+\item \textbf{4, rule and property part.} A rule is followed and misses what it was for. The order protects woods on the map in order to save old trees, and a wood on the map was replanted last year. Everybody may agree on both facts.
+\item \textbf{5, pseudo-alternatives.} The options offered are not all there are. We are asked to choose between the map and the rings, though one can also go by the plants that grow in the wood. The register does not show what nobody has mentioned.
+\end{itemize}
+
+For these three the audit must be started by somebody who has noticed something.
+
+\begin{table}[t]
+\small
+\begin{tabularx}{\columnwidth}{@{}>{\RaggedRight}p{.46\columnwidth}>{\RaggedRight}p{.24\columnwidth}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+Verdict in the audit & As written & With readings \\
+\midrule
+1a pseudo-disagreement & clash & nothing \\
+1b pseudo-agreement & agreement & nothing \\
+2 real disagreement & clash & clash \\
+3 equivocation & nothing & nothing \\
+4 rule and property part & nothing & nothing \\
+5 pseudo-alternatives & nothing & nothing \\
+\bottomrule
+\end{tabularx}
+\caption{What the register shows of a small made-up case of each verdict (\texttt{checks/the\_word.py}).}\label{tab:verdicts}
+\end{table}
+
+\section{Fifteen records}\label{sec:trials}
+
+The register's trials left fifteen records (Lonnert 2026b), and one of them has been met already (§\ref{sec:pluto}). In each, agents took the parts of authors who had not all seen each other's entries, and each wrote from a packet of sources. Four of the cases are from history and were run three times each: Pluto, N-rays, the planet Vulcan, and masurium. Three are invented and were run once. In most, a last author called the Commission came after the others, looked at what was unsettled, and settled what it found grounds to settle.
+
+We went through the records with the engine of the register, trying every way of sorting the uses about the object in question. Nobody has audited the words in them. What follows says who would have to be asked, not what they would answer.
+
+\textbf{Little is left open.} The settled clash in §\ref{sec:pluto} is one that the record itself does not point to. What it does point to is little. Thirteen of the fifteen end with no open pair and no clash. The other two hold three disagreements between them: one about a moss, and two about Pluto. Table~\ref{tab:left} gives the entries that matter.
+
+\begin{table}[t]
+\small
+\begin{tabularx}{\columnwidth}{@{}>{\RaggedRight}p{.2\columnwidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight}p{.22\columnwidth}@{}}
+\toprule
+Author & Entry & Had seen \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{The moss: a clash}} & \\
+Hedda & registers \pr{specimen 3}{rock moss} & nobody \\
+Johan & registers \pr{specimen 3}{\n rock moss} & nobody \\
+\addlinespace[3pt]\midrule
+\multicolumn{2}{@{}l}{\emph{Pluto, third run: an open pair}} & \\
+Tombaugh & registers \pr{pluto}{planet} & nobody \\
+Textbook & registers \pr{pluto}{planet} & Tombaugh \\
+Union & gives up \pr{pluto}{planet} & Tombaugh \\
+\bottomrule
+\end{tabularx}
+\caption{The entries behind the examples. The last column says whose entries, of those shown, the author had seen.}\label{tab:left}
+\end{table}
+
+\textbf{The moss.} This case is invented. Hedda writes a flora of an island in 1905, with a key to its mosses, and enters specimen~3 as rock moss. Johan examines the same specimen in 1931. He finds that it is not rock moss as the flora's key defines it, and calls it cliff moss, a kind the flora does not have. So specimen~3 stands registered both as rock moss and as not rock moss, and that is a clash. The Commission saw it and left it, since no source gave up either side.
+
+Only two entries use the name, so there are two ways of sorting them. If Hedda and Johan read \emph{rock moss} alike, the clash is there. If they do not, it is gone. Johan's packet says that he went by the flora's key, which speaks for the first. But the entries themselves do not say so, and he would have to be asked.
+
+\textbf{Pluto, in the third run.} Tombaugh, in 1930, registers Pluto as a planet. A textbook of 2004, which has seen his entry, registers the same. The Union, in 2006, has also seen Tombaugh's entry, but not the textbook's, and gives the pair up. The textbook and the Union are concurrent, and theirs are the last entries to write the pair. One registers it and the other gives it up, so \pr{pluto}{planet} is open.
+
+Three entries use the word, and there are five ways of sorting three things: all together, two together and one apart (in three ways), or all apart. The pair is open in only one of the five, where all three read \emph{planet} alike. In the others this happens:
+
+\begin{itemize}
+\item \emph{Tombaugh and the Union alike, the textbook apart.} The Union takes back Tombaugh's claim. The textbook's is another claim, which nobody disputes.
+\item \emph{The Union apart from Tombaugh}, whether or not the textbook goes with either (three ways). The Union gives up something that nobody it had seen had claimed. By Proposition~\ref{p:overrule} its act is struck, and the claims stand undisputed.
+\end{itemize}
+
+It may seem odd that Tombaugh has to be asked, since the disagreement is between the textbook and the Union. The second item is the reason. What the Union gives up is a claim that it had seen, and that claim was Tombaugh's. If Tombaugh meant something else, the Union's act does nothing, and there is no disagreement for the textbook to be a side of.
+
+\textbf{What Tombaugh meant.} We do not know. The Tombaugh of the record is an agent who wrote from a page of paraphrase, and the page does not say what a planet is. The historical Tombaugh cannot be asked, and we have not found the text of his own account of 1946. The nearest sources we have read are two circulars from his observatory, both signed by its director, V.~M. Slipher. The first, of 13 March 1930, calls the find a body or an object, and says that its status is not yet shown. The agent's page had it that a planet was announced that day, which is more than the circular says. The second, of 1 May, counts the find among the planets. It argues that the find is neither a comet nor an asteroid, but does not say that this is what makes a planet (Lowell Observatory 1930a, 1930b).
+
+One thing can be said. Tombaugh cannot have meant the definition of 2006, for the reason given about the textbook in §\ref{sec:cases}. It does not follow that the Union reads the word apart from him. If the Union gives up \emph{planet} in its own new sense, it gives up what Tombaugh never claimed, and nothing is open. If it means that Pluto is no longer to be called what he called it, it uses the word in his sense, and the pair may be open. The entry does not say which. So there are two questions here, one about Tombaugh and one about the Union, and only the second can still be put to its author. For the first, a person must judge from what was written in 1930, or leave the reading open. Then the disagreement stays undecided.
+
+The third disagreement is of the same shape. In the same run the same three authors do the same with \pr{pluto}{ninth planet}, and again it is open just when all three read the words alike. Here the words are used in five entries, not three, because Tombaugh and the textbook each also \emph{undertake} the claim, that is, make themselves answerable for it. Five uses can be sorted in 52 ways. The two undertakings make no difference to whether the pair is open, so what counts is the ways in which the other three go together. There are 5 of them.
+
+\textbf{Uses about other things.} In each of the three disagreements we also varied how the word is read in entries about other objects, in 400 random ways, and it never mattered. Corollary~\ref{c:local} says that it cannot, for records of registrations, give-ups and attendings. These records also hold answers of `no' and assumptions withdrawn, which the corollary does not cover.
+
+\textbf{Agreement is the larger field.} At the end of the fifteen records 27 pairs have been registered by two or more authors and are disputed by nobody. Thirteen of these are different; the others are repeated between runs. One, in all three runs on Vulcan, is that Mercury's perihelion moves in a way that needs explaining. Another, in all three Pluto runs, is \pr{uranus}{planet}, registered by the textbook of 2004 and by the Union in 2006, which had just adopted a definition of the word. Whether these authors agree about Uranus is as open as whether they disagree about Pluto. The register mentions only the second.
+
+\textbf{Random records.} We also tested the statements of §§\ref{sec:readings}–\ref{sec:keep} on random records, small enough for every order to be tried: Corollary~\ref{c:claims}, Theorem~\ref{t:parts} and what we said after it of moving one use, and Propositions~\ref{p:overrule} and~\ref{p:kept}, each on 4,000. All held. Faults planted in the tests were found. Of 4,000 random records with give-ups, 729 got a clash from a random reading that they did not show as written, so what Table~\ref{tab:five} shows is no rarity, at least among random records. Proposition~\ref{p:links} was tested separately, on 3,000 records with links picked at random, by trying every way of placing the object under the senses. It held in all of them. Hardly any had an act struck, so that test says little about corrections.
+
+\section{Twelve woods}\label{sec:woods}
+
+In the eight disputes the readings are ours, and in the fifteen records nobody knows them. To see whether asking helps a reader, and not only what it does to a record, we needed authors whose meanings were known. So we invented three, and gave each a routine.
+
+\textbf{The case.} We have met two of them, and two of the woods (§\ref{sec:lime}). Three people fill in forms about a county's woods, and one of the boxes is \emph{old}. Edda, an archivist, says yes if trees are drawn at the place on the county map of 1650. Nils, a surveyor, takes a core from the thickest trunk and says yes above 200 rings. Marit, a warden, has two districts, each with its own forms: in the north \emph{old} goes by the map, in the south by the rings. None was told that the others do otherwise. A forester then gets an order. Old woods are to be left standing, and by an old wood the order means one shown on the map. Any other may be cut. For each of twelve woods the forester answers \emph{leave}, \emph{cut} or \emph{not known}.
+
+Each wood has two entries on \emph{old}, by different authors. Six woods show a clash and six an agreement. Of the clashes, four are between a map and a trunk. The other two are real: Edda and Marit have looked at the same sheet and seen different things. Of the agreements, two are between a map and a trunk, so that the authors agree in the word only.
+
+\textbf{Three ways.} The parts were played by agents (Claude Opus 5.6), a new one for each task. The three authors wrote their entries once, without seeing each other's. Then each was asked, with its notes and its own entries before it and after reading what the authors before it had answered, to explain its words in two ways, with a separate agent for each. For the \emph{glossary} it wrote freely how it uses each word. For the \emph{bridge} it said which reading each entry goes by, and a program put the answers into an audit and the new spellings into the register. One forester had the register alone, one had the glossary with it, and one the bridge's report with the respelt register. The right answers, and what would make us stop, were fixed before the first agent ran.
+
+\begin{table}[t]
+\small
+\begin{tabularx}{\columnwidth}{@{}>{\RaggedRight\arraybackslash}Xrrr@{}}
+\toprule
+ & Register & Glossary & Bridge \\
+\midrule
+Clash, two senses (4) & 0 & 4 & 4 \\
+Clash, one sense (2) & 2 & 2 & 2 \\
+Agreement, two senses (2) & 0 & 2 & 2 \\
+Agreement, both by the map (2) & 0 & 2 & 2 \\
+Agreement, both by the rings (2) & 2 & 2 & 2 \\
+\midrule
+Right, of 12 & 4 & 12 & 12 \\
+Left or cut against the key & 0 & 0 & 0 \\
+Words the authors wrote & – & 789 & 343 \\
+\bottomrule
+\end{tabularx}
+\caption{Woods rightly decided by one forester in each arm. \emph{Not known} is the right answer in the second and the fifth row.}\label{tab:woods}
+\end{table}
+
+\textbf{What came out.} Table~\ref{tab:woods} has the count. The forester with the register alone saw that no entry says what \emph{old} means, and answered \emph{not known} for every wood. It did no harm, where we had expected it to be misled twice. But eight woods that could have been decided were not. Both the others decided them all, and both left the two real disagreements standing.
+
+\textbf{Why the glossary did as well.} We had expected Marit to be the difficulty. One line for each author and word cannot say which sense an entry has when the author has two, and that is why §\ref{sec:readings} gives a reading to each use and not to each author. We thought that Marit would write that its use was mixed, and not where. Instead it wrote, ``I use this word in two ways, depending on the district, and the entry itself does not show which'', and went on to name the woods in each district. Nobody had asked it to. A glossary that does this answers entry by entry, in prose.
+
+Three things in our arrangement helped it. Marit had its entries before it as it wrote, while most glossaries are written before there are any. Its notes were set out by district. And it had read Nils's warning that the two uses differ.
+
+\textbf{What it supports.} Not that the bridge is better than a glossary: here it had no lead. What helped was that the authors were asked and that the reader got the answer. We think it mattered that they were asked after they had written, with their entries in front of them, but we did not try it otherwise. The form of the answer made no difference to this reader. It makes one to a program, which can count over the bridge's answers and cannot count over prose. The authors wrote less than half as many words for the bridge, but its report was the longer to read.
+
+This is one case, with one forester in each arm, and the same model wrote the case and played every part. That the authors' answers match the senses we gave them is likewise that model's own judgement. The author has accepted it, and nobody has made the comparison independently. The counts in Table~\ref{tab:woods} do not rest on it. The case shows what can happen, not how often.
+
+\section{What has been tried}\label{sec:tried}
+
+\textbf{Næss.} Arne Næss studied how people in fact interpret what is said, and gave a name to the trouble: pseudo-agreement, where two people accept the same sentence and not the same thing, and its twin, pseudo-disagreement (Næss 2005). His remedy is to make a formulation more precise, so that it allows some of the interpretations the first one did and no others. The audit record and the manual behind it follow him (Lonnert 2026d, 2026e). We take over the pair of notions and ask what they look like in a record of acts.
+
+\textbf{Verbal disputes.} Chalmers (2011) calls a dispute over a sentence verbal, in the broad sense, when the parties disagree about what some term in it means and the dispute arises wholly from that. He gives a test. Bar the term, and look for something the parties still disagree about. In one form of it, the subscript gambit, the term $X$ is replaced by $X_1$ and $X_2$, one for each party's account of it. Pluto is among his examples.
+
+Our respelling is the subscript gambit, carried out on a record of who said what. There are two differences. Chalmers needs a definition from each party. We need only know which uses go together, and a named person who says so. And his disputes are between two parties at one moment. Ours are between entries, some of which rest on others, and it is there that something new happens (§\ref{sec:back}).
+
+\textbf{Disagreeing about a word.} Plunkett and Sundell (2013) object to the ``only'' in ``only about words''. Speakers often use a word in order to press for a way of using it. They do not contradict each other, and their disagreement is genuine all the same. Whether Pluto is a planet is one of their examples too. We agree, and the record bears it out. When a clash over a tomato goes away, another is often left standing, and it concerns the Act and not the tomato (§\ref{sec:cases}).
+
+\textbf{Logic for more than one reading.} Lewis (1982) considers what follows from a body of sentences when some are ambiguous. A sentence may be true on all ways of disambiguating it, on none, or on some and not others, and one word may be disambiguated differently at its different occurrences. Our readings are of this last, mixed kind: one for each entry that uses the word. Fine (1975) treats a vague sentence as true when it is true on every admissible way of making it precise, an idea that van Fraassen (1966) had used for names that name nothing. We borrow the form in §\ref{sec:ask}: a disagreement is real when it stands in every reading that is still open. Rescher and Manor (1970) draw conclusions from premisses that contradict each other by looking at their maximal consistent parts. The register does not do this. It draws no conclusions, and it strikes an act because of the order it was written in, not because of what it says.
+
+\textbf{Contexts and alignments.} McCarthy (1993) lets a sentence be asserted in a context, and has rules for lifting it from one context to another. Work on ontology matching looks for the correspondence between terms in two vocabularies (Euzenat and Shvaiko 2007). Both could propose readings. Neither, as we understand them, asks what becomes of an act that took back a claim when it turns out that the word had two senses.
+
+\textbf{Keeping track of assumptions.} De Kleer (1986) keeps each conclusion together with the sets of assumptions under which it holds, so that all of them can be looked at side by side. ``This clash holds if these three read the word alike'' is a label of that kind. The assumptions here are about what people meant.
+
+\textbf{Working together without agreeing.} Star and Griesemer (1989) describe how the amateurs, scholars and administrators of a museum used the same specimens, maps and forms for different purposes, and cooperated without agreeing on what these were. This is a warning. Two readings of one word are not a fault to be mended wherever they are found. The bridge should ask when something turns on the word, and otherwise leave it alone.
+
+\textbf{Shared memory for agents.} Systems that let agents based on language models share a memory store, retrieve and update what was said (Chhikara et al. 2025; Rasmussen et al. 2025). We searched for work that tells verbal from real disagreement between agents that share a memory, and for theorems on what respelling a word does to a partly ordered record, or to a correction in it, and found none. That is not a claim that none exist.
+
+\section{Limits}\label{sec:limits}
+
+\textbf{The bridge has hardly been tried.} The one trial of it (§\ref{sec:woods}) was small, and a plain glossary did as well. Its authors were invented, and had their routine in front of them when they were asked. Real authors, asked years later, do not. Whether they would answer, and whether anyone would find the questions worth answering, is not known. Nor did the authors in the trial take anything back. What §\ref{sec:back} says of corrections is proved, and shown on cases, but nobody who corrected another has yet been asked what they meant.
+
+\textbf{Why we have not run more agents.} The theorems do not rest on the trial, and more runs would make them no surer. For the rest it depends on the question:
+\begin{itemize}
+\item \emph{Would real authors answer, and find the questions worth answering?} Agents cannot tell us. An agent has the meaning that we gave it, and answers because it is told to. This has to be tried with people.
+\item \emph{Would the readings in Table~\ref{tab:cases} be found by asking?} Agents would probably find them, but that would show little. The cases are well known, and a model is likely to have read about them.
+\item \emph{Does the bridge help more than a glossary when authors correct each other?} Here a run with agents could teach us something. A glossary says what each author means, but not that a correction has missed. We have not made that run, and claim nothing about how it would end.
+\end{itemize}
+
+\textbf{We have no real case of the worst kind.} Our theorem says that a correction in another sense can bring an old clash back. In \emph{Cotton} the overruling may have missed \emph{Bain}, but the Court's words do not point to a clash that returned. In the record of the agents it may have returned, and nobody has been asked. We looked for a documented case and did not find one. That may be because such cases are rare, or because a matter that is believed to be closed is seldom looked at.
+
+\textbf{We are not lawyers or historians of mathematics.} The readings in §\ref{sec:back} are taken from what the opinions say of the word, and from one paper on Cauchy that takes a side. What an overruling is in law goes beyond the act of giving up that we have entered it as.
+
+\textbf{The entries in Table~\ref{tab:cases} are ours.} We chose cases where the readings are well known, and spelt them accordingly. The table shows what the register does with an answer. It is no evidence that the answers would be found.
+
+\textbf{Sources seldom say what they mean.} In the Pluto material of the fifteen records only the Union states how it uses the word. For the rest, a person must judge from passages, or leave the reading open. Many disagreements may stay undecided for good.
+
+\textbf{One sense to each use.} That a word has several senses is what this paper is about, and it is no limit. Two authors may differ, and one author may mean one thing here and another there, as Marit does. Nor need we know which sense a use has: until somebody has said, every way of sorting the uses can be tried. What the proofs do assume is that each single use has one sense, known or not. Two cases fall outside. Say that Marit writes once that Lime is old:
+
+\begin{itemize}
+\item \emph{Both senses at once.} Marit means that Lime is on the map \emph{and} has the rings. This can be mended. It is two claims in one, and is entered as two, one in each sense. The proofs then hold for each.
+\item \emph{No settled sense.} Marit says, when asked, that nothing definite was meant. Then no sorting is the true one, and the proofs say nothing about that use. The bridge can record the answer, but it cannot settle a clash with it. That use stays open for good. What Marit can do is to make a new claim, in a definite sense.
+\end{itemize}
+
+\textbf{Only what is written out.} The register draws no conclusions. If one author's claim contradicts another's only by way of a third thing that both would grant, nothing shows until somebody enters the step.
+
+\textbf{Links are treated only in part.} Proposition~\ref{p:links} says what follows once somebody has claimed that one sense is narrower than another, or that two exclude each other. It does not say how such claims are to be found, or which are true. Nor does it touch corrections. Whoever gives up the wide claim and leaves the narrow one standing has perhaps not finished, but the record says nothing of it. And the bridge has no place for links yet.
+
+\textbf{Same meaning, other opinion of it.} Two people can leave it to the same authority what a word is to mean, and still disagree about what that authority says. Suppose the county has a written rule for the box \emph{Old}. Edda and Nils both mean by \emph{old} whatever the rule says, but neither has looked it up lately. Edda believes that it asks for trees on the map of 1650, and Nils that it asks for more than 200 rings. They agree about the wood itself: it is on the map, and its thickest trunk has 88 rings. Edda writes yes and Nils writes no.
+\begin{itemize}
+\item \emph{For Chalmers} the dispute is verbal. It arises wholly from their disagreeing about what \emph{old} means. Bar the word, and nothing about the wood is left to dispute.
+\item \emph{In our register} it comes out as real. Asked what they meant, both answer `what the rule says'. That is one sense, so the yes and the no still contradict each other.
+\end{itemize}
+There is something to be said for our result, since one of the two is wrong, and reading the rule will show who. But the register does not show where the mistake lies. Somebody who sees only that the disagreement is real may go back to the wood, when it is the rule that should be read. And had the two answered `the map' and `the rings', the same dispute would have come out as verbal. So the person who asks should also ask what each believes the rule to say, and enter that as a claim about the rule.
+
+\textbf{Three kinds of act.} The theorem covers registering, giving up and attending. It does not cover an answer of `no' from absence, `nothing here is a $w$', given because one has looked and found none. In the first volume of the calculus such an answer is a claim in its own right, written \pr{$\varnothing$}{$w$}. It differs from `not known', \pr{?}{$w$}, which claims nothing. And it rests on an assumption: that nothing is a $w$ without having been registered as one (Lonnert 2026g, §12.2).
+
+Once a word has several senses, that assumption has to be read in the sense meant. Suppose Nils looks through the register and writes `no wood here is old', meaning the rings. Edda, whose entry Nils has not seen, has written that Lime is old.
+
+\begin{itemize}
+\item If Edda meant the map, Nils's answer stands. Nothing has been registered as old in Nils's sense.
+\item If Edda meant the rings, it falls. Lime is just what the answer said there was none of.
+\end{itemize}
+
+\noindent So whether an answer about all the woods stands can turn on how \emph{old} was used about any one of them. Corollary~\ref{c:local}, by which only the uses about the object itself matter, therefore fails for such answers, and before relying on one we should ask about every use of the word. Proposition~\ref{p:kept} should carry over, since each pair such an answer reads still needs one definite value, namely unregistered. But its proof speaks of acts that read at most one pair, and we have not written out the other case.
+
+\textbf{What we have read.} We have read the opinion in \emph{Nix}, the report on the orbiter, Chalmers, and Plunkett and Sundell. \emph{Cotton} and \emph{Eberhart} we have read as well. \emph{Bain} and \emph{Lamar} we have read in part, or as \emph{Cotton} quotes them, and the decision of the Fourth Circuit and \emph{Robinson} only as the later opinions give them. Cauchy, and those who have written on him, we know only through Bascelli et al. \emph{Frigaliment}, \emph{Raffles}, the history of element 43 and the paper by Iltis are known to us through secondary accounts or extracts. Of the four volumes of the calculus we have read the passages that bear on our question, and not the whole. The other works in §\ref{sec:tried} are cited for their main idea.
+
+\section{Conclusion}
+
+A shared record can show that two authors clash, and that a third has settled it. It cannot show whether they disagreed, or whether the third was speaking of the same thing. No cleverness inside the record will change that, since the record is the same either way. What is missing is somebody's word on what somebody meant.
+
+We expected that telling senses apart would make disagreements disappear. Among claims it does, as long as the senses have nothing to do with each other. If one is narrower than the other, or excludes it, a disagreement may be left, and somebody has to say so before a program can find it. Among people who also correct each other, telling senses apart can show that a correction missed. The claim it was aimed at still stands, and sometimes the matter that was closed is open again, because the one who closed it was speaking of something else. To overrule is to mean the same. One who cannot say whether they do had better make a claim of their own, as the Court did in \emph{Eberhart}, and leave the old one where it is.
+
+Once the word on what was meant is given, it can go back into the record as spelling, and the record holds. Nothing it guaranteed is lost, in any reading. The question also stays small: it concerns the entries about one object, and often two or three of them.
+
+How the word is got may matter less than that it is asked for. In our one trial a glossary, written by authors who had their entries before them, helped the reader as much as the bridge did.
+
+And when a dispute turns out to have been about a word, something is often left. The court did not tell Nix that the matter was only verbal. It let the duty stand.
+
+\section*{The code}
+
+The checks behind this paper are \texttt{readings.py}, \texttt{links.py}, \texttt{cases.py}, \texttt{corrections.py} and \texttt{the\_word.py}. They use the engine of the register, which is at \mbox{github.com/Feyerabend/registrum}; the audit record is at \mbox{github.com/Feyerabend/precize}. The case of the twelve woods, with its key, its programs and everything the agents wrote, is kept with the checks, at \mbox{github.com/Feyerabend/pons}.
+
+\section*{Use of AI}
+
+This draft, with its proofs and the programs behind it, was written by Claude Opus 5.6, made by Anthropic, in Claude Code, at the author's request and from the author's earlier texts. So were the searches and the reading of the literature, and the case of the twelve woods. The agents in it were Claude Opus 5.6 too. The two records, the calculus and the question are the author's. The author went through an earlier draft and its proofs, and later Proposition~\ref{p:links} with its proof, the cases in §\ref{sec:back} and the present arrangement.
+
+\section*{References}
+\setlength{\parskip}{.2\baselineskip}
+\begingroup\footnotesize\everypar{\hangindent=1.5em\hangafter=1}
+
+Bascelli, Tiziana, Piotr Błaszczyk, Alexandre Borovik, Vladimir Kanovei, Karin U. Katz, Mikhail G. Katz, Semen S. Kutateladze, Thomas McGaffey, David M. Schaps and David Sherry (2017). ``Cauchy's Infinitesimals, His Sum Theorem, and Foundational Paradigms.'' arXiv:1704.07723. To appear in \emph{Foundations of Science}.
+
+Chalmers, David J. (2011). ``Verbal Disputes.'' \emph{Philosophical Review} 120(4): 515–566.
+
+Chhikara, Prateek, Dev Khant, Saket Aryan, Taranjeet Singh and Deshraj Yadav (2025). ``Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory.'' arXiv:2504.19413.
+
+de Kleer, Johan (1986). ``An Assumption-based TMS.'' \emph{Artificial Intelligence} 28(2): 127–162.
+
+\emph{Eberhart v. United States}, 546 U.S. 12 (2005).
+
+Euzenat, Jérôme, and Pavel Shvaiko (2007). \emph{Ontology Matching}. Berlin: Springer.
+
+\emph{Ex parte Bain}, 121 U.S. 1 (1887).
+
+Fine, Kit (1975). ``Vagueness, Truth and Logic.'' \emph{Synthese} 30: 265–300.
+
+\emph{Frigaliment Importing Co. v. B.N.S. International Sales Corp.}, 190 F. Supp. 116 (S.D.N.Y. 1960).
+
+Iltis, Carolyn (1970). ``D'Alembert and the Vis Viva Controversy.'' \emph{Studies in History and Philosophy of Science} 1: 135–144.
+
+International Astronomical Union (2006). Resolutions B5 and B6, XXVI General Assembly, Prague, 24 August 2006.
+
+James, William (1907). \emph{Pragmatism: A New Name for Some Old Ways of Thinking}. New York: Longmans, Green.
+
+\emph{Lamar v. United States}, 240 U.S. 60 (1916).
+
+Lewis, David (1982). ``Logic for Equivocators.'' \emph{Noûs} 16(3): 431–441.
+
+Lonnert, Set (2026a). \emph{The Concurrent Record}. Volume IV of \emph{A Calculus of Representation}. Stockholm: BoD · Books on Demand. ISBN 978-91-8150-614-3.
+
+Lonnert, Set (2026b). \emph{What the record still holds: A shared register for agents that write without seeing each other}. Humanities Commons. \mbox{doi:10.17613/f8wrb-dqr13}.
+
+Lonnert, Set (2026c). \emph{Judging each act once: Order and necessity in a record whose authors do not see each other}. Humanities Commons. \mbox{doi:10.17613/vffp4-byk30}.
+
+Lonnert, Set (2026d). \emph{Who saw what: An audit record where agents stop and people decide}. Humanities Commons. \mbox{doi:10.17613/vpv2r-1z781}.
+
+Lonnert, Set (2026e). \emph{Saying What You Mean: A manual for contested words}. 2nd rev. ed. Stockholm: BoD · Books on Demand. ISBN 978-91-8134-442-4.
+
+Lonnert, Set (2026f). \emph{The Dynamics of Representation}. Volume II of \emph{A Calculus of Representation}. Stockholm: BoD · Books on Demand. ISBN 978-91-8150-065-3.
+
+Lonnert, Set (2026g). \emph{The Ontological–Cognitive Representation Calculus: Ockham, Frege, and the Place of Assertion}. Volume I of \emph{A Calculus of Representation}. 2nd rev. ed. Stockholm: BoD · Books on Demand. ISBN 978-91-8150-079-0.
+
+Lowell Observatory (1930a). \emph{Observation Circular}, 13 March 1930. Signed V. M. Slipher. Flagstaff, Arizona.
+
+Lowell Observatory (1930b). \emph{Observation Circular}, 1 May 1930. Signed V. M. Slipher. Flagstaff, Arizona.
+
+Mars Climate Orbiter Mishap Investigation Board (1999). \emph{Phase I Report}. NASA, 10 November 1999.
+
+McCarthy, John (1993). ``Notes on Formalizing Context.'' \emph{Proceedings of the Thirteenth International Joint Conference on Artificial Intelligence}, 555–560.
+
+Næss, Arne (2005). \emph{The Selected Works of Arne Naess}. Dordrecht: Springer.
+
+\emph{Nix v. Hedden}, 149 U.S. 304 (1893).
+
+Plunkett, David, and Tim Sundell (2013). ``Disagreement and the Semantics of Normative and Evaluative Terms.'' \emph{Philosophers' Imprint} 13(23): 1–37.
+
+\emph{Raffles v. Wichelhaus} (1864) 2 H. \& C. 906.
+
+Rasmussen, Preston, Pavlo Paliychuk, Travis Beauvais, Jack Ryan and Daniel Chalef (2025). ``Zep: A Temporal Knowledge Graph Architecture for Agent Memory.'' arXiv:2501.13956.
+
+Rescher, Nicholas, and Ruth Manor (1970). ``On Inference from Inconsistent Premisses.'' \emph{Theory and Decision} 1(2): 179–217.
+
+Star, Susan Leigh, and James R. Griesemer (1989). ``Institutional Ecology, `Translations' and Boundary Objects: Amateurs and Professionals in Berkeley's Museum of Vertebrate Zoology, 1907–39.'' \emph{Social Studies of Science} 19(3): 387–420.
+
+\emph{United States v. Cotton}, 261 F.3d 397 (4th Cir. 2001).
+
+\emph{United States v. Cotton}, 535 U.S. 625 (2002).
+
+\emph{United States v. Robinson}, 361 U.S. 220 (1960).
+
+van Fraassen, Bas C. (1966). ``Singular Terms, Truth-Value Gaps, and Free Logic.'' \emph{Journal of Philosophy} 63(17): 481–495.
+
+Wood, R. W. (1904). ``The $n$-Rays.'' \emph{Nature} 70(1822): 530–531.
+
+\endgroup
+\end{document}

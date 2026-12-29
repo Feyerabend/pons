@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+# precize and registrum are not listed as dependencies: neither has to be installed, since the program can also
+# read them from their repositories (README.md). The name is not decided.
+[project]
+name = "pons-mcp"
+version = "0.0.1"
+description = "Reads a register (registrum) beside an audit of a word in it (precize), and writes nothing"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Set Lonnert" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+pons = "pons.__main__:main"
+
+[tool.setuptools]
+packages = ["pons"]

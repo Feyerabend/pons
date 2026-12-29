@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What did you mean by “old”?</title>
+<style>
+:root { --bg:#fbfaf7; --panel:#fff; --ink:#1d1d1b; --muted:#66645f; --line:#dedad0; --accent:#2f5d8a; --on:#fff; --soft:#eef3f8; --warn:#96402f; --ok:#2e6b3a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+@media (prefers-color-scheme:dark) { :root { --bg:#161615; --panel:#1f1f1d; --ink:#e8e6e1; --muted:#a8a59e; --line:#3a3934; --accent:#7fb0e0; --on:#0d1620; --soft:#1d2a36; --warn:#f0988a; --ok:#8fd19e; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 var(--sans); }
+main { max-width:44rem; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+h1,h2 { font-family:var(--serif); font-weight:600; line-height:1.2; text-wrap:balance; }
+h1 { font-size:2rem; margin:0 0 1rem; } h1:focus { outline:none; }
+h2 { font-size:1.2rem; margin:2rem 0 .6rem; }
+p { margin:0 0 1rem; }
+.muted { color:var(--muted); font-size:.92rem; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.25rem 0; }
+.says { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:1rem; }
+.says b { display:block; } .says q { font:1.25rem/1.4 var(--serif); } .says small { color:var(--muted); display:block; margin-top:.4rem; }
+.notes { margin:0 0 1rem; padding:.1rem 0 .1rem 1rem; border-left:3px solid var(--line); font-family:var(--serif); }
+.notes p { margin:.4rem 0; }
+fieldset { border:0; padding:0; margin:2rem 0 0; }
+legend { font:600 1.35rem/1.3 var(--serif); padding:0; margin-bottom:.8rem; }
+.choice { display:flex; gap:.7rem; align-items:flex-start; padding:.8rem 1rem; margin-bottom:.5rem; background:var(--panel); border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+.choice:has(input:checked) { border-color:var(--accent); background:var(--soft); }
+.choice:has(input:focus-visible), button:focus-visible, textarea:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.choice input { margin:.35rem 0 0; accent-color:var(--accent); flex:none; }
+a { color:var(--accent); }
+textarea { width:100%; min-height:4.5rem; font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--muted); border-radius:6px; padding:.5rem .7rem; }
+button { font:inherit; padding:.65rem 1.2rem; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:var(--on); cursor:pointer; }
+button.plain { background:none; color:var(--accent); border-color:var(--line); } button:disabled { opacity:.45; cursor:default; }
+.row { display:flex; gap:.7rem; flex-wrap:wrap; margin-top:1rem; }
+.wood { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:1rem; margin-bottom:1rem; }
+.wood h2 { margin:0 0 .5rem; } .wood dl { margin:0; display:grid; grid-template-columns:8.5rem 1fr; gap:.4rem 1rem; } .wood dt { color:var(--muted); } .wood dd { margin:0; overflow-wrap:anywhere; }
+.gone { color:var(--ok); font-weight:600; } .left { color:var(--warn); font-weight:600; }
+summary { cursor:pointer; color:var(--accent); }
+footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
+@media (max-width:34rem) { .pair { grid-template-columns:1fr; } .wood dl { grid-template-columns:1fr; gap:0; } .wood dd { margin-bottom:.6rem; } }
+</style>
+</head>
+<body>
+<main>
+<div id="view" aria-live="polite"></div>
+<footer>A mock-up. Nothing is saved, signed or sent, and the answers are gone when you close the page. The people and the woods are invented.</footer>
+</main>
+<script src="tree.js"></script>
+<script>
+"use strict";
+// Two woods from the trial: personas/round-1. Entries [7], [33], [6] and [26], and what Marit's agent answered (h33, h26).
+const WOODS = [
+  { name: "Lime", edda: "Old: yes", marit: "Old: no", agent: "rings",
+    notes: ["South district. The forms are filled in out in the wood, in August. You take a core from the thickest trunk and count the rings. The box “Old” gets a yes above 200 rings and a no below.",
+            "Lime. Thickest trunk: 88 rings. Old: no."] },
+  { name: "Willow", edda: "Old: yes", marit: "Old: no", agent: "map",
+    notes: ["North district. The forms are filled in at the office in winter. The county map of 1650 hangs on the wall. You find the wood’s place on it, look at what is drawn, and fill in the box “Old”.",
+            "Willow. No trees drawn. What stands beside the stream looks like reeds. Old: no."] }];
+const CHOICES = { map: "Whether the county map of 1650 shows trees at the place", rings: "Whether the thickest trunk has more than 200 rings",
+                  other: "Something else", unknown: "I can’t say" };
+const view = document.getElementById("view");
+let answers = [], revealed = false;  // nothing is shown of what an answer leads to until every question is answered
+
+// What an answer shows. Edda goes by the map, and so does the forester's order.
+const EDDA = name => `The county map of 1650 shows trees at ${name}.`;
+function meant(a, name) {
+  return { map: `The county map of 1650 shows no trees at ${name}.`, rings: `The thickest trunk at ${name} does not have more than 200 rings.`,
+           unknown: "Not known. You could not say what you went by.", other: `You went by this, and the answer was no: “${a.text}”` }[a.pick];
+}
+function effect(a) {
+  if (a.pick === "map") return { gone: false, head: "No.", why: "You both speak of the map, and you say opposite things about it. So you really disagree, and one of you has misread it.",
+    act: "Waits. Somebody must look at the map again first." };
+  if (a.pick === "unknown") return { gone: false, head: "Nobody can tell.", why: "If you meant the map, you and Edda disagree. If you meant something else, you may both be right.",
+    act: "Waits. You may have meant that the map shows no trees there, so somebody must look at it first." };
+  return { gone: true, head: "Yes.", why: `Edda speaks of the map, and you speak of ${a.pick === "rings" ? "the rings" : "something else"}. Your “no” does not deny Edda’s “yes”. It only looked like a disagreement, because you both used the word “old”.`,
+    act: "Leaves the wood standing. Edda says that it is on the map, and you have not denied that." };
+}
+function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+function show(...kids) { view.replaceChildren(...kids); window.scrollTo(0, 0); const h = view.querySelector("h1"); h.tabIndex = -1; h.focus(); }
+
+function start() {
+  answers = []; revealed = false;
+  show(el("h1", {}, "You are Marit, and somebody has a question"),
+    el("p", {}, "You are warden of a county’s woods. Each year you fill in a form about them, and so does Edda, who keeps the county archive. One box on the form is “Old”: yes or no."),
+    el("p", {}, "A forester is about to cut trees, and has read both your forms. About two of the woods you wrote no where Edda wrote yes. Before anything is cut, you are asked what you meant."),
+    el("p", {}, "It takes about two minutes."),
+    el("div", { className: "row" }, el("button", { onclick: () => ask(0) }, "See the first question")));
+}
+// The question as a tree. `marks` is {choice: [[text, "now" or "was"], ...]}.
+function tree(question, marks) {
+  const LABEL = { map: "The county map", rings: "The rings", other: "Something else", unknown: "I can’t say" };
+  const LEAF = { map: "No, you really disagree", rings: "Yes, you speak of different things", other: "Yes, you speak of different things", unknown: "Nobody can tell" };
+  return TREE(question, Object.keys(CHOICES).map(k => ({ label: LABEL[k], leaf: "Both right? " + LEAF[k] + ".", small: "The forester " + (effect({ pick: k }).gone ? "leaves the wood standing." : "waits."),
+    tags: marks[k], on: (marks[k] || []).some(([, kind]) => kind === "now") })));
+}
+function ask(n) {
+  const w = WOODS[n], before = answers[n] || {}, text = el("textarea", { id: "own", oninput: update, value: before.text || "" });
+  const own = el("div", { hidden: true }, el("label", { htmlFor: "own" }, "What did you go by?"), text);
+  const send = el("button", { disabled: true, onclick: () => { const a = current(); answers[n] = { ...a, was: revealed && before.pick !== a.pick ? before.pick : undefined };
+    if (revealed) result(n); else if (n + 1 < WOODS.length) ask(n + 1); else { revealed = true; result(0); } } }, "Enter my answer");
+  const set = el("fieldset", {}, el("legend", {}, `What did you go by when you wrote “no” for ${w.name}?`));
+  for (const [key, label] of Object.entries(CHOICES))
+    set.append(el("label", { className: "choice" }, el("input", { type: "radio", name: "pick", value: key, checked: before.pick === key, onchange: update }), el("span", {}, label)));
+  function current() { const p = set.querySelector("input:checked"); return { pick: p && p.value, text: text.value.trim() }; }
+  function update() { const a = current(); own.hidden = a.pick !== "other"; send.disabled = !a.pick || (a.pick === "other" && !a.text); }
+  update();
+  show(el("p", { className: "muted" }, `Question ${n + 1} of ${WOODS.length}`), el("h1", {}, `Is ${w.name} an old wood?`),
+    el("p", {}, revealed ? "You have already seen where the answers lead, so this is only to try things out." : "Below, choose what fits your notes. What your answers lead to is shown when you have answered both questions, so that it does not sway you."),
+    el("div", { className: "pair" },
+      el("div", { className: "says" }, el("b", {}, "Edda wrote"), el("q", {}, w.edda), el("small", {}, "Asked, Edda said: I went by the county map of 1650.")),
+      el("div", { className: "says" }, el("b", {}, "You wrote"), el("q", {}, w.marit), el("small", {}, "Not asked yet."))),
+    el("h2", {}, "From your own notes"), el("div", { className: "notes" }, ...w.notes.map(t => el("p", {}, t))),
+    set, own,
+    el("div", { className: "row" }, send, ...(!revealed && n ? [el("button", { className: "plain", onclick: () => { answers[n] = current(); ask(n - 1); } }, `Back to ${WOODS[n - 1].name}`)] : [])));
+}
+function result(n) {
+  const w = WOODS[n], a = answers[n], e = effect(a), last = n + 1 === WOODS.length;
+  show(el("p", { className: "muted" }, `You have answered both questions. Result ${n + 1} of ${WOODS.length}`), el("h1", {}, `What your answer shows about ${w.name}`),
+    tree(`Edda went by the map. What did you go by for ${w.name}?`, { [a.pick]: [["You are here", "now"]], ...(a.was ? { [a.was]: [["You were here before", "was"]] } : {}) }),
+    el("p", {}, "On the forms, Edda wrote yes and you wrote no. Now that you have both said what you went by, the two answers can be written out in full:"),
+    el("div", { className: "pair" },
+      el("div", { className: "says" }, el("b", {}, "Edda’s “yes” means"), el("span", {}, EDDA(w.name))),
+      el("div", { className: "says" }, el("b", {}, "Your “no” means"), el("span", {}, meant(a, w.name)))),
+    el("h2", {}, "Can both be right?"), el("p", {}, el("span", { className: e.gone ? "gone" : "left" }, e.head), " " + e.why),
+    el("h2", {}, "So what does the forester do?"), el("p", {}, "The forester’s order protects woods that are on the map of 1650. So the forester " + e.act[0].toLowerCase() + e.act.slice(1)),
+    el("div", { className: "row" }, el("button", { onclick: () => last ? end() : result(n + 1) }, last ? "See both woods together" : `See ${WOODS[n + 1].name}`),
+      el("button", { className: "plain", onclick: () => ask(n) }, "Try another answer")),
+    el("p", { className: "muted", style: "margin-top:1rem" }, "Your form stays as you wrote it. The answer is added beside it, in your name. In a finished version you would sign it here with your own key."));
+}
+function end() {
+  const same = effect(answers[0]).head === effect(answers[1]).head;
+  show(el("h1", {}, "The two woods together"),
+    el("p", {}, "On the forms the two woods looked the same: Edda wrote yes and you wrote no. " + (same ? "With your answers they still come out the same way."
+      : "With your answers they come out differently. That is why you were asked about each wood by itself.")),
+    tree("Edda went by the map. What did you go by?", answers.reduce((m, a, i) => ({ ...m, [a.pick]: [...(m[a.pick] || []), [WOODS[i].name, "now"]] }), {})),
+    ...WOODS.map((w, i) => { const a = answers[i], e = effect(a);
+      return el("div", { className: "wood" }, el("h2", {}, w.name), el("dl", {},
+        el("dt", {}, "Edda’s “yes”"), el("dd", {}, EDDA(w.name)),
+        el("dt", {}, "Your “no”"), el("dd", {}, meant(a, w.name)),
+        el("dt", {}, "Both right?"), el("dd", {}, el("span", { className: e.gone ? "gone" : "left" }, e.head)),
+        el("dt", {}, "The forester"), el("dd", {}, e.act))); }),
+    el("details", {}, el("summary", {}, "What an AI agent answered in Marit’s place"),
+      el("p", { style: "margin-top:.6rem" }, "In a trial an agent was given the same notes and asked the same thing. It went by the rings for Lime and by the map for Willow. The forester, also an agent, left Lime standing and answered “not known” for Willow. The page shows these answers as they were recorded; no agent is running.")),
+    el("div", { className: "row" }, el("button", { className: "plain", onclick: start }, "Start again")),
+    el("p", {}, el("a", { href: "play.html" }, "Try all twelve woods")));
+}
+start();
+</script>
+</body>
+</html>

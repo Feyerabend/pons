@@ -1,0 +1,241 @@
+{
+ "model": null,
+ "isolated": true,
+ "salt": "71aa336c6912e565",
+ "specs": [
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "alder",
+   "content": "old"
+  },
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "alder",
+   "content": "wet"
+  },
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "birch",
+   "content": "~old"
+  },
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "birch",
+   "content": "fenced"
+  },
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "cedar",
+   "content": "~old"
+  },
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "cedar",
+   "content": "~grazed"
+  },
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "willow",
+   "content": "old"
+  },
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "lime",
+   "content": "old"
+  },
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "lime",
+   "content": "wet"
+  },
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "ash",
+   "content": "old"
+  },
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "holly",
+   "content": "old"
+  },
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "holly",
+   "content": "fenced"
+  },
+  {
+   "kind": "register",
+   "author": "Edda",
+   "object": "hazel",
+   "content": "~old"
+  },
+  {
+   "kind": "register",
+   "author": "Nils",
+   "object": "alder",
+   "content": "~old"
+  },
+  {
+   "kind": "register",
+   "author": "Nils",
+   "object": "alder",
+   "content": "wet"
+  },
+  {
+   "kind": "register",
+   "author": "Nils",
+   "object": "birch",
+   "content": "old"
+  },
+  {
+   "kind": "register",
+   "author": "Nils",
+   "object": "yew",
+   "content": "~old"
+  },
+  {
+   "kind": "register",
+   "author": "Nils",
+   "object": "ash",
+   "content": "old"
+  },
+  {
+   "kind": "register",
+   "author": "Nils",
+   "object": "ash",
+   "content": "grazed"
+  },
+  {
+   "kind": "register",
+   "author": "Nils",
+   "object": "rowan",
+   "content": "~old"
+  },
+  {
+   "kind": "register",
+   "author": "Nils",
+   "object": "rowan",
+   "content": "fenced"
+  },
+  {
+   "kind": "register",
+   "author": "Nils",
+   "object": "elm",
+   "content": "old"
+  },
+  {
+   "kind": "register",
+   "author": "Nils",
+   "object": "oak",
+   "content": "~old"
+  },
+  {
+   "kind": "register",
+   "author": "Nils",
+   "object": "oak",
+   "content": "wet"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "cedar",
+   "content": "old"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "cedar",
+   "content": "~grazed"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "willow",
+   "content": "~old"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "yew",
+   "content": "old"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "holly",
+   "content": "old"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "holly",
+   "content": "fenced"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "hazel",
+   "content": "~old"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "rowan",
+   "content": "~old"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "rowan",
+   "content": "~fenced"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "lime",
+   "content": "~old"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "lime",
+   "content": "~wet"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "elm",
+   "content": "old"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "elm",
+   "content": "grazed"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "oak",
+   "content": "~old"
+  },
+  {
+   "kind": "register",
+   "author": "Marit",
+   "object": "oak",
+   "content": "wet"
+  }
+ ]
+}

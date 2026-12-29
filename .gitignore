@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+.lock
+.keys/
+.fetched/
+*.pem
+.mcp.json
+.venv/
+*.egg-info/
+build/
+dist/
+paper/*.log
+paper/*.aux
