@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vad menade du med ”gammal”?</title>
+<style>
+:root { --bg:#fbfaf7; --panel:#fff; --ink:#1d1d1b; --muted:#66645f; --line:#dedad0; --accent:#2f5d8a; --on:#fff; --soft:#eef3f8; --warn:#96402f; --ok:#2e6b3a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+@media (prefers-color-scheme:dark) { :root { --bg:#161615; --panel:#1f1f1d; --ink:#e8e6e1; --muted:#a8a59e; --line:#3a3934; --accent:#7fb0e0; --on:#0d1620; --soft:#1d2a36; --warn:#f0988a; --ok:#8fd19e; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 var(--sans); }
+main { max-width:44rem; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+h1,h2 { font-family:var(--serif); font-weight:600; line-height:1.2; text-wrap:balance; }
+h1 { font-size:2rem; margin:0 0 1rem; } h1:focus { outline:none; }
+h2 { font-size:1.2rem; margin:2rem 0 .6rem; }
+p { margin:0 0 1rem; }
+.muted { color:var(--muted); font-size:.92rem; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.25rem 0; }
+.says { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:1rem; }
+.says b { display:block; } .says q { font:1.25rem/1.4 var(--serif); } .says small { color:var(--muted); display:block; margin-top:.4rem; }
+.notes { margin:0 0 1rem; padding:.1rem 0 .1rem 1rem; border-left:3px solid var(--line); font-family:var(--serif); }
+.notes p { margin:.4rem 0; }
+fieldset { border:0; padding:0; margin:2rem 0 0; }
+legend { font:600 1.35rem/1.3 var(--serif); padding:0; margin-bottom:.8rem; }
+.choice { display:flex; gap:.7rem; align-items:flex-start; padding:.8rem 1rem; margin-bottom:.5rem; background:var(--panel); border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+.choice:has(input:checked) { border-color:var(--accent); background:var(--soft); }
+.choice:has(input:focus-visible), button:focus-visible, textarea:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.choice input { margin:.35rem 0 0; accent-color:var(--accent); flex:none; }
+a { color:var(--accent); }
+textarea { width:100%; min-height:4.5rem; font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--muted); border-radius:6px; padding:.5rem .7rem; }
+button { font:inherit; padding:.65rem 1.2rem; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:var(--on); cursor:pointer; }
+button.plain { background:none; color:var(--accent); border-color:var(--line); } button:disabled { opacity:.45; cursor:default; }
+.row { display:flex; gap:.7rem; flex-wrap:wrap; margin-top:1rem; }
+.wood { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:1rem; margin-bottom:1rem; }
+.wood h2 { margin:0 0 .5rem; } .wood dl { margin:0; display:grid; grid-template-columns:8.5rem 1fr; gap:.4rem 1rem; } .wood dt { color:var(--muted); } .wood dd { margin:0; overflow-wrap:anywhere; }
+.gone { color:var(--ok); font-weight:600; } .left { color:var(--warn); font-weight:600; }
+summary { cursor:pointer; color:var(--accent); }
+footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
+@media (max-width:34rem) { .pair { grid-template-columns:1fr; } .wood dl { grid-template-columns:1fr; gap:0; } .wood dd { margin-bottom:.6rem; } main .tree li { grid-template-columns:minmax(0,5fr) 1rem minmax(0,6fr); } }
+</style>
+</head>
+<body>
+<main>
+<div id="view" aria-live="polite"></div>
+<footer>En provversion. Ingenting sparas, signeras eller skickas, och svaren försvinner när du stänger sidan. Personerna och skogarna är påhittade.</footer>
+</main>
+<script src="tree.js"></script>
+<script>
+"use strict";
+// The Swedish version of index.html: the same program, other words. Change both together.
+// Two woods from the trial, translated: personas/round-1. Lind is Lime (entries [7], [33]) and Vide is Willow ([6], [26]); what Marit's agent answered: h33, h26.
+const WOODS = [
+  { name: "Lind", edda: "Gammal: ja", marit: "Gammal: nej", agent: "rings",
+    notes: ["Södra distriktet. Blanketterna fylls i ute i skogen, i augusti. Du tar ett borrprov ur den tjockaste stammen och räknar årsringarna. I rutan ”Gammal” skriver du ja om de är fler än 200, annars nej.",
+            "Lind. Tjockaste stammen: 88 årsringar. Gammal: nej."] },
+  { name: "Vide", edda: "Gammal: ja", marit: "Gammal: nej", agent: "map",
+    notes: ["Norra distriktet. Blanketterna fylls i på kontoret, på vintern. På väggen hänger länskartan från 1650. Du letar upp platsen där skogen ligger, ser efter vad som är ritat och fyller i rutan ”Gammal”.",
+            "Vide. Inga träd ritade. Det som står vid bäcken ser ut som vass. Gammal: nej."] }];
+const CHOICES = { map: "Om länskartan från 1650 visar träd på platsen", rings: "Om den tjockaste stammen har fler än 200 årsringar",
+                  other: "Något annat", unknown: "Det kan jag inte säga" };
+const view = document.getElementById("view");
+let answers = [], revealed = false;  // nothing is shown of what an answer leads to until every question is answered
+
+// What an answer shows. Edda goes by the map, and so does the forester's order.
+const EDDA = name => `Länskartan från 1650 visar träd där ${name} ligger.`;
+function meant(a, name) {
+  return { map: `Länskartan från 1650 visar inga träd där ${name} ligger.`, rings: `Den tjockaste stammen i ${name} har inte fler än 200 årsringar.`,
+           unknown: "Det vet vi inte. Du kunde inte säga vad du gick efter.", other: `Du gick efter detta, och svaret blev nej: ”${a.text}”` }[a.pick];
+}
+function effect(a) {
+  if (a.pick === "map") return { gone: false, head: "Nej.", why: "Ni talar båda om kartan och säger motsatta saker om den. Ni är alltså verkligen oense, och en av er har läst fel.",
+    act: "Väntar. Någon måste först titta på kartan igen." };
+  if (a.pick === "unknown") return { gone: false, head: "Det går inte att säga.", why: "Om du menade kartan är du och Edda oense. Om du menade något annat kan ni båda ha rätt.",
+    act: "Väntar. Du kan ha menat att kartan inte visar några träd där, så någon måste först titta på den." };
+  return { gone: true, head: "Ja.", why: `Edda talar om kartan, och du talar om ${a.pick === "rings" ? "årsringarna" : "något annat"}. Ditt ”nej” säger inte emot Eddas ”ja”. Det såg bara ut som om ni var oense, eftersom ni båda använde ordet ”gammal”.`,
+    act: "Låter skogen stå. Edda säger att den finns på kartan, och det har du inte förnekat." };
+}
+function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+function show(...kids) { view.replaceChildren(...kids); window.scrollTo(0, 0); const h = view.querySelector("h1"); h.tabIndex = -1; h.focus(); }
+
+function start() {
+  answers = []; revealed = false;
+  show(el("h1", {}, "Du är Marit, och någon vill fråga dig en sak"),
+    el("p", {}, "Du har tillsyn över skogarna i ett län. Varje år fyller du i en blankett om dem, och det gör också Edda, som sköter länets arkiv. En av rutorna på blanketten heter ”Gammal”: ja eller nej."),
+    el("p", {}, "En skogvaktare ska snart fälla träd och har läst bådas blanketter. För två av skogarna skrev du nej där Edda skrev ja. Innan något fälls får du frågan vad du menade."),
+    el("p", {}, "Det tar ungefär två minuter."),
+    el("div", { className: "row" }, el("button", { onclick: () => ask(0) }, "Till första frågan")),
+    el("p", { className: "muted", style: "margin-top:1.5rem" }, el("a", { href: "index.html", lang: "en" }, "In English")));
+}
+// The question as a tree. `marks` is {choice: [[text, "now" or "was"], ...]}.
+function tree(question, marks) {
+  const LABEL = { map: "Länskartan", rings: "Årsringarna", other: "Något annat", unknown: "Det kan jag inte säga" };
+  const LEAF = { map: "Nej, ni är verkligen oense", rings: "Ja, ni talar om olika saker", other: "Ja, ni talar om olika saker", unknown: "Det går inte att säga" };
+  return TREE(question, Object.keys(CHOICES).map(k => ({ label: LABEL[k], leaf: "Kan båda ha rätt? " + LEAF[k] + ".", small: "Skogvaktaren " + (effect({ pick: k }).gone ? "låter skogen stå." : "väntar."),
+    tags: marks[k], on: (marks[k] || []).some(([, kind]) => kind === "now") })));
+}
+function ask(n) {
+  const w = WOODS[n], before = answers[n] || {}, text = el("textarea", { id: "own", oninput: update, value: before.text || "" });
+  const own = el("div", { hidden: true }, el("label", { htmlFor: "own" }, "Vad gick du efter?"), text);
+  const send = el("button", { disabled: true, onclick: () => { const a = current(); answers[n] = { ...a, was: revealed && before.pick !== a.pick ? before.pick : undefined };
+    if (revealed) result(n); else if (n + 1 < WOODS.length) ask(n + 1); else { revealed = true; result(0); } } }, "Lämna mitt svar");
+  const set = el("fieldset", {}, el("legend", {}, `Vad gick du efter när du skrev ”nej” för ${w.name}?`));
+  for (const [key, label] of Object.entries(CHOICES))
+    set.append(el("label", { className: "choice" }, el("input", { type: "radio", name: "pick", value: key, checked: before.pick === key, onchange: update }), el("span", {}, label)));
+  function current() { const p = set.querySelector("input:checked"); return { pick: p && p.value, text: text.value.trim() }; }
+  function update() { const a = current(); own.hidden = a.pick !== "other"; send.disabled = !a.pick || (a.pick === "other" && !a.text); }
+  update();
+  show(el("p", { className: "muted" }, `Fråga ${n + 1} av ${WOODS.length}`), el("h1", {}, `Är ${w.name} en gammal skog?`),
+    el("p", {}, revealed ? "Du har redan sett vart svaren leder, så nu kan du pröva dig fram." : "Välj nedan det som stämmer med dina anteckningar. Vad svaren leder till visas först när du har svarat på båda frågorna, så att det inte påverkar dig."),
+    el("div", { className: "pair" },
+      el("div", { className: "says" }, el("b", {}, "Edda skrev"), el("q", {}, w.edda), el("small", {}, "På frågan svarade Edda: Jag gick efter länskartan från 1650.")),
+      el("div", { className: "says" }, el("b", {}, "Du skrev"), el("q", {}, w.marit), el("small", {}, "Du har inte fått frågan än."))),
+    el("h2", {}, "Ur dina egna anteckningar"), el("div", { className: "notes" }, ...w.notes.map(t => el("p", {}, t))),
+    set, own,
+    el("div", { className: "row" }, send, ...(!revealed && n ? [el("button", { className: "plain", onclick: () => { answers[n] = current(); ask(n - 1); } }, `Tillbaka till ${WOODS[n - 1].name}`)] : [])));
+}
+function result(n) {
+  const w = WOODS[n], a = answers[n], e = effect(a), last = n + 1 === WOODS.length;
+  show(el("p", { className: "muted" }, `Du har svarat på båda frågorna. Resultat ${n + 1} av ${WOODS.length}`), el("h1", {}, `Vad ditt svar visar om ${w.name}`),
+    tree(`Edda gick efter kartan. Vad gick du efter för ${w.name}?`, { [a.pick]: [["Du är här", "now"]], ...(a.was ? { [a.was]: [["Här var du förut", "was"]] } : {}) }),
+    el("p", {}, "På blanketterna skrev Edda ja och du nej. Nu har ni båda fått frågan vad ni gick efter, och då kan de två svaren skrivas ut i sin helhet:"),
+    el("div", { className: "pair" },
+      el("div", { className: "says" }, el("b", {}, "Eddas ”ja” betyder"), el("span", {}, EDDA(w.name))),
+      el("div", { className: "says" }, el("b", {}, "Ditt ”nej” betyder"), el("span", {}, meant(a, w.name)))),
+    el("h2", {}, "Kan båda ha rätt?"), el("p", {}, el("span", { className: e.gone ? "gone" : "left" }, e.head), " " + e.why),
+    el("h2", {}, "Vad gör då skogvaktaren?"), el("p", {}, "Skogvaktaren har order att skydda skogar som finns på kartan från 1650. Alltså: skogvaktaren " + e.act[0].toLowerCase() + e.act.slice(1)),
+    el("div", { className: "row" }, el("button", { onclick: () => last ? end() : result(n + 1) }, last ? "Se båda skogarna tillsammans" : `Se ${WOODS[n + 1].name}`),
+      el("button", { className: "plain", onclick: () => ask(n) }, "Pröva ett annat svar")),
+    el("p", { className: "muted", style: "margin-top:1rem" }, "Din blankett står kvar som du skrev den. Svaret läggs till bredvid, i ditt namn. I en färdig version skulle du signera det här med din egen nyckel."));
+}
+function end() {
+  const same = effect(answers[0]).head === effect(answers[1]).head;
+  show(el("h1", {}, "De två skogarna tillsammans"),
+    el("p", {}, "På blanketterna såg de två skogarna likadana ut: Edda skrev ja och du skrev nej. " + (same ? "Med dina svar blir utfallet fortfarande detsamma för båda."
+      : "Med dina svar blir utfallet olika. Det är därför du fick frågan om varje skog för sig.")),
+    tree("Edda gick efter kartan. Vad gick du efter?", answers.reduce((m, a, i) => ({ ...m, [a.pick]: [...(m[a.pick] || []), [WOODS[i].name, "now"]] }), {})),
+    ...WOODS.map((w, i) => { const a = answers[i], e = effect(a);
+      return el("div", { className: "wood" }, el("h2", {}, w.name), el("dl", {},
+        el("dt", {}, "Eddas ”ja”"), el("dd", {}, EDDA(w.name)),
+        el("dt", {}, "Ditt ”nej”"), el("dd", {}, meant(a, w.name)),
+        el("dt", {}, "Kan båda ha rätt?"), el("dd", {}, el("span", { className: e.gone ? "gone" : "left" }, e.head)),
+        el("dt", {}, "Skogvaktaren"), el("dd", {}, e.act))); }),
+    el("details", {}, el("summary", {}, "Vad en AI-agent svarade i Marits ställe"),
+      el("p", { style: "margin-top:.6rem" }, "I ett försök, som gjordes på engelska, fick en agent samma anteckningar och samma fråga. Den gick efter årsringarna för Lind och efter kartan för Vide. Skogvaktaren, också en agent, lät Lind stå och svarade ”vet inte” för Vide. Svaren är översatta, och ingen agent körs här. I försöket hette skogarna Lime och Willow.")),
+    el("div", { className: "row" }, el("button", { className: "plain", onclick: start }, "Börja om")),
+    el("p", {}, el("a", { href: "play.html" }, "Pröva alla tolv skogarna (på engelska)")));
+}
+start();
+</script>
+</body>
+</html>

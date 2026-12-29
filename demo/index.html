@@ -84,7 +84,8 @@ function start() {
     el("p", {}, "You are warden of a county’s woods. Each year you fill in a form about them, and so does Edda, who keeps the county archive. One box on the form is “Old”: yes or no."),
     el("p", {}, "A forester is about to cut trees, and has read both your forms. About two of the woods you wrote no where Edda wrote yes. Before anything is cut, you are asked what you meant."),
     el("p", {}, "It takes about two minutes."),
-    el("div", { className: "row" }, el("button", { onclick: () => ask(0) }, "See the first question")));
+    el("div", { className: "row" }, el("button", { onclick: () => ask(0) }, "See the first question")),
+    el("p", { className: "muted", style: "margin-top:1.5rem" }, el("a", { href: "sv.html", lang: "sv" }, "På svenska")));
 }
 // The question as a tree. `marks` is {choice: [[text, "now" or "was"], ...]}.
 function tree(question, marks) {
