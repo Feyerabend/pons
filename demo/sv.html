@@ -34,6 +34,7 @@ button.plain { background:none; color:var(--accent); border-color:var(--line); }
 .row { display:flex; gap:.7rem; flex-wrap:wrap; margin-top:1rem; }
 .wood { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:1rem; margin-bottom:1rem; }
 .wood h2 { margin:0 0 .5rem; } .wood dl { margin:0; display:grid; grid-template-columns:8.5rem 1fr; gap:.4rem 1rem; } .wood dt { color:var(--muted); } .wood dd { margin:0; overflow-wrap:anywhere; }
+.points { margin-top:1.25rem; } .points ul { margin:0 0 .8rem; padding-left:1.2rem; } .points li { margin-bottom:.35rem; } .points p:last-child { margin:0; }
 .gone { color:var(--ok); font-weight:600; } .left { color:var(--warn); font-weight:600; }
 summary { cursor:pointer; color:var(--accent); }
 footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
@@ -79,12 +80,22 @@ function effect(a) {
 function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
 function show(...kids) { view.replaceChildren(...kids); window.scrollTo(0, 0); const h = view.querySelector("h1"); h.tabIndex = -1; h.focus(); }
 
+// What those who try the page are asked to think about. The first page must not give the idea away; the last page may.
+function points(head, lead, list, tail) {
+  return el("div", { className: "wood points" }, el("h2", {}, head), el("p", {}, lead),
+    el("ul", {}, ...list.map(([b, t]) => el("li", {}, el("b", {}, b + ": "), t))), el("p", { className: "muted" }, tail));
+}
 function start() {
   answers = []; revealed = false;
   show(el("h1", {}, "Du är Marit, och någon vill fråga dig en sak"),
     el("p", {}, "Du har tillsyn över skogarna i ett län. Varje år fyller du i en blankett om dem, och det gör också Edda, som sköter länets arkiv. En av rutorna på blanketten heter ”Gammal”: ja eller nej."),
     el("p", {}, "En skogvaktare ska snart fälla träd och har läst bådas blanketter. För två av skogarna skrev du nej där Edda skrev ja. Innan något fälls får du frågan vad du menade."),
     el("p", {}, "Det tar ungefär två minuter."),
+    points("Till dig som provar sidan", "Jag vill gärna veta vad du tycker. Tänk på tre saker medan du går igenom den:",
+      [["Orden", "är det något ord eller någon mening du måste läsa två gånger?"],
+       ["Resultatet", "håller du med om det som sidan kommer fram till?"],
+       ["Ditt eget liv", "påminner det om något du själv har varit med om?"]],
+      "Inga förkunskaper behövs. Det är sidan som prövas, inte du."),
     el("div", { className: "row" }, el("button", { onclick: () => ask(0) }, "Till första frågan")),
     el("p", { className: "muted", style: "margin-top:1.5rem" }, el("a", { href: "index.html", lang: "en" }, "In English")));
 }
@@ -143,6 +154,11 @@ function end() {
         el("dt", {}, "Skogvaktaren"), el("dd", {}, e.act))); }),
     el("details", {}, el("summary", {}, "Vad en AI-agent svarade i Marits ställe"),
       el("p", { style: "margin-top:.6rem" }, "I ett försök, som gjordes på engelska, fick en agent samma anteckningar och samma fråga. Den gick efter årsringarna för Lind och efter kartan för Vide. Skogvaktaren, också en agent, lät Lind stå och svarade ”vet inte” för Vide. Svaren är översatta, och ingen agent körs här. I försöket hette skogarna Lime och Willow.")),
+    points("Vad tycker du?", "Börja med att säga med egna ord vad du tror att sidan ville visa. Sedan de tre sakerna från början:",
+      [["Orden", "var stannade du upp eller blev osäker?"],
+       ["Resultatet", "håller du med om det som sidan säger om Lind och om Vide? Om inte, var går det fel?"],
+       ["Ditt eget liv", "har du och någon annan använt samma ord men menat olika saker?"]],
+      "Svara den som skickade länken till dig. Sidan sparar ingenting, så inget kommer fram av sig självt."),
     el("div", { className: "row" }, el("button", { className: "plain", onclick: start }, "Börja om")),
     el("p", {}, el("a", { href: "play.html" }, "Pröva alla tolv skogarna (på engelska)")));
 }
